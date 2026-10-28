@@ -547,7 +547,7 @@ def page_lines(page, im=None):
     也常出現只含欄線的垃圾框。這裡把框限制在欄線的同一側、丟掉太窄的框，
     再把同欄同基線的框取聯集。回傳 (依欄與 y 排序的框列表, 欄線 x)。
     每個框：idx（原始行索引列表）、col、x0、x1、y0、y1、y（基線）、dropcap、header、footer、
-    synth（前次切割漏掉、由 fill_line_gaps 用墨跡投影補回的行）。
+    synth（前次切割漏掉、由 fill_line_gaps 用墨跡投影補回的行）、shift（recenter_lines 往下移了幾 px）。
     """
     seg = json.load(open(SEG_JSON / f"{page}.json", encoding="utf-8"))["lines"]
     im = im or Image.open(PUBLIC / "images" / f"{page}.webp")
@@ -631,7 +631,41 @@ def page_lines(page, im=None):
         b.setdefault("header", False)
         b.setdefault("footer", False)
         b.setdefault("synth", False)
+        b["shift"] = 0
         if b["synth"] and len(normal) >= 5:
             b["y0"] = min(b["y0"], b["y"] - above)
             b["y1"] = max(b["y1"], b["y"] + below)
+    if len(normal) >= 5:
+        recenter_lines(merged, above, below)
     return merged, rx
+
+
+def recenter_lines(boxes, above, below):
+    """前次切割偶有行框整個往上偏了 15–60 px（基線估錯）：裁圖切掉本行的下圓點與逗號，
+    卻框進半行上一行，這種行的錯誤率是正常行的 3–24 倍。鉛字排版的行距固定，所以同欄上下兩行相距
+    約兩個行距、本行卻比中點高出 0.15 行距以上時，把本行移到中點，上下緣依本頁標準行高重設（記在 shift）。
+    在 r4 沒訓練過的頁上實測（Claude 校正文字當答案）：
+    - 兩行相距要在 1.85–2.15 個行距內。鄰行偏了 δ 時相距是 2 − δ 行距、本行看起來偏 δ/2，
+      放寬到 1.7–2.3 會把真正偏掉那行的鄰行也搬走，那些行搬了反而變差。
+    - 只往下移。往上移的幾乎都是鄰行偏了或章標題前後行距不同，搬了沒有變好。
+    - 每欄頭尾兩行不動：沒被標成頁眉的頁眉、頁眉下的雙線框、頁碼都在那裡，行距本來就不規則
+      （1160 的頁眉線框移下去框進了下一行的上半，讀成一串亂碼）。
+
+    只動 y、y0、y1，不增減行、不改順序：recognized/<page>.json 與 Claude 標籤都以行序為鍵。
+    """
+    for col in (0, 1):
+        rows = [b for b in boxes if b["col"] == col and not (b["dropcap"] or b["header"] or b["footer"])]
+        if len(rows) < 6:
+            continue
+        gaps = sorted(rows[k + 1]["y"] - rows[k]["y"] for k in range(len(rows) - 1))
+        pitch = gaps[len(gaps) // 2]
+        ys = [b["y"] for b in rows]  # 用原始位置判斷，前一行移過不影響後一行
+        for k in range(2, len(rows) - 2):
+            a, c = ys[k] - ys[k - 1], ys[k + 1] - ys[k]
+            if min(a, c) <= 0.15 * pitch:
+                continue  # 重複框
+            if 1.85 * pitch <= a + c <= 2.15 * pitch and c - a > 0.3 * pitch:
+                b = rows[k]
+                b["shift"] = round((c - a) / 2)
+                b["y"] = (ys[k - 1] + ys[k + 1]) / 2
+                b["y0"], b["y1"] = b["y"] - above, b["y"] + below
