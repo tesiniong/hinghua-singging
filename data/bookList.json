@@ -33,7 +33,7 @@
     "abbr": "出",
     "chapters": 40,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Lī-bī Gi̍",
@@ -42,7 +42,7 @@
     "abbr": "利",
     "chapters": 27,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Míng-so̍ Gi̍",
@@ -51,7 +51,7 @@
     "abbr": "民",
     "chapters": 36,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Sing-mīng Gi̍",
@@ -60,7 +60,7 @@
     "abbr": "申",
     "chapters": 34,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Io̤h-sṳ-a̍ Cṳ",
@@ -69,7 +69,7 @@
     "abbr": "書",
     "chapters": 24,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Seō-seo Gi̍",
@@ -78,7 +78,7 @@
     "abbr": "士",
     "chapters": 21,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Lō-deh Gi̍",
@@ -87,7 +87,7 @@
     "abbr": "得",
     "chapters": 4,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Sah-bâ̤u-cî Céng-cṳ",
@@ -96,7 +96,7 @@
     "abbr": "撒上",
     "chapters": 31,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Sah-bâ̤u-cî Hā̤u-cṳ",
@@ -105,7 +105,7 @@
     "abbr": "撒下",
     "chapters": 24,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Le̍h-ó̤ng Siō̤ng-ge̤̍ng",
@@ -114,7 +114,7 @@
     "abbr": "王上",
     "chapters": 22,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Le̍h-ó̤ng Hā-ge̤̍ng",
@@ -123,7 +123,7 @@
     "abbr": "王下",
     "chapters": 25,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Le̍h-dāi Siō̤ng-ge̤̍ng",
@@ -141,7 +141,7 @@
     "abbr": "代下",
     "chapters": 36,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Î-seō-la̍h Cṳ",
@@ -150,7 +150,7 @@
     "abbr": "拉",
     "chapters": 10,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Ní-hi-bî Gi̍",
@@ -159,7 +159,7 @@
     "abbr": "尼",
     "chapters": 13,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Î-seō-tiah Cṳ",
@@ -168,7 +168,7 @@
     "abbr": "斯",
     "chapters": 10,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Io̤h-beh Gi̍",
@@ -177,7 +177,7 @@
     "abbr": "伯",
     "chapters": 42,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Si-peng",
@@ -186,7 +186,7 @@
     "abbr": "詩",
     "chapters": 150,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Cing-ngé̤ng",
@@ -195,7 +195,7 @@
     "abbr": "箴",
     "chapters": 31,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Dé̤ng-dō̤ Cṳ",
@@ -213,7 +213,7 @@
     "abbr": "歌",
     "chapters": 8,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Î-se̤̍-a̍ Cṳ",
@@ -222,7 +222,7 @@
     "abbr": "賽",
     "chapters": 66,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Á̤-lī-bî Cṳ",
@@ -231,7 +231,7 @@
     "abbr": "耶",
     "chapters": 52,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Á̤-lī-bî Ai-go̤ Cṳ",
@@ -240,7 +240,7 @@
     "abbr": "哀",
     "chapters": 5,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Î-sa̤-geh Cṳ",
@@ -249,7 +249,7 @@
     "abbr": "結",
     "chapters": 48,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Dāng-î-lî Cṳ",
@@ -258,7 +258,7 @@
     "abbr": "但",
     "chapters": 12,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Hó̤-sa̤ Cṳ",
@@ -267,7 +267,7 @@
     "abbr": "何",
     "chapters": 14,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Io̤h-cî Cṳ",
@@ -276,7 +276,7 @@
     "abbr": "珥",
     "chapters": 3,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "A̍-mó̤-seo Cṳ",
@@ -285,7 +285,7 @@
     "abbr": "摩",
     "chapters": 9,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "O̤-ba-dâ̤ Cṳ",
@@ -294,7 +294,7 @@
     "abbr": "阿",
     "chapters": 1,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Io̤h-ná Cṳ",
@@ -303,7 +303,7 @@
     "abbr": "拿",
     "chapters": 4,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bî-gia Cṳ",
@@ -312,7 +312,7 @@
     "abbr": "彌",
     "chapters": 7,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Ná-o̤ng Cṳ",
@@ -321,7 +321,7 @@
     "abbr": "翁",
     "chapters": 3,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Ha̍h-ba-go̤h Cṳ",
@@ -330,7 +330,7 @@
     "abbr": "哈",
     "chapters": 3,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Sa̤-huang-ngâ Cṳ",
@@ -339,7 +339,7 @@
     "abbr": "番",
     "chapters": 3,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Ha̍h-gi Cṳ",
@@ -348,7 +348,7 @@
     "abbr": "基",
     "chapters": 2,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Sah-ga-lī-a̍ Cṳ",
@@ -357,7 +357,7 @@
     "abbr": "亞",
     "chapters": 14,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Mâ-la̍h-gi Cṳ",
@@ -366,7 +366,7 @@
     "abbr": "瑪",
     "chapters": 4,
     "testament": "ot",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Mâ-ta̍i",

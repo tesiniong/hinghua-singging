@@ -1,10 +1,10 @@
 {
   "rom": {
     "ot": {
-      "books": 3,
-      "chapters": 55,
-      "verses": 1707,
-      "draft_verses": 1099
+      "books": 39,
+      "chapters": 929,
+      "verses": 23113,
+      "draft_verses": 22505
     },
     "nt": {
       "books": 27,
@@ -13,10 +13,10 @@
       "draft_verses": 7047
     },
     "total": {
-      "books": 30,
-      "chapters": 315,
-      "verses": 9658,
-      "draft_verses": 8146
+      "books": 66,
+      "chapters": 1189,
+      "verses": 31064,
+      "draft_verses": 29552
     }
   },
   "han": {
