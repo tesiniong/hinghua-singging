@@ -31,9 +31,10 @@
 
 四福音書對既有正本：馬太 517 節 CER 1.8%／整節 65%／兩字元內 91%，馬可 1.3%／76%，約翰 1.1%／72%／95%。
 
-之後再用 Opus 子代理校正的標籤續訓兩輪（見「Opus 子代理校正迴圈」），現役模型是 `hinghua_r2_best.mlmodel`：
+之後再用 Opus 子代理校正的標籤續訓（見「Opus 子代理校正迴圈」）。r2 是最後一個照規定過閘門的模型：
 測試頁貪婪 0.63%／整行 84.3%、beam 0.51%／86.8%；端到端創世記 1–20 逐節 0.96%／整節 82%，馬太 1.62%，馬可 1.21%，約翰 1.03%。
-下面各節的數字與指令仍以 `hinghua_pages3_best` 為準，換成 r2 即可。
+使用者之後決定採用只因馬可一節被擋下的 r4 第 3 epoch，現役是 `hinghua_r4_best.mlmodel`（測試頁 0.56%／0.47%）。
+下面各節的數字與指令仍以 `hinghua_pages3_best` 為準，換成現役模型即可。
 
 印刷清晰的章節逐節 CER 在 1% 上下，磨損頁（創世記 6–10、18）明顯較差。
 
@@ -218,7 +219,7 @@ kraken 預設逐格取最大機率（貪婪解碼），會吐出 `da̤̍u̍h`（
 cd ~/projects/hinghua-ocr-work
 K=~/miniconda3/envs/hinghua-ocr/bin; R=<repo>/scripts/tools/ocr
 python -c "..."                                  # 用 assemble.pages_for 查該章節所在頁碼，或直接看 page-ocr-results.json
-$K/python $R/recognize.py -m models/hinghua_r2_best.mlmodel --pages 0049-0071
+$K/python $R/recognize.py -m models/hinghua_r4_best.mlmodel --pages 0049-0071
 # 頁數多時分批並行（例如每 12 頁一個程序），一頁約 10 秒
 python $R/assemble.py --book Genesis --chapters 34-50            # 先只看報告
 python $R/assemble.py --book Genesis --chapters 34-50 --write    # 確認後填入空節
@@ -337,11 +338,11 @@ python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized
 | r1 | 48 | 0.82%／0.66% | 1.03% | 1.72% | 1.30% | 0.91% | 採用 |
 | r2 | 102 | 0.63%／0.51% | 0.96% | 1.62% | 1.21% | 1.03% | 採用（現役） |
 | r3 | 156 | 0.63%／0.51% | 0.97% | 1.62% | 1.13% | 0.90% | 否決：測試集持平 |
-| r4 第 3 epoch | 209 | 0.56%／0.47% | 0.94% | 1.58% | 1.28% | 0.78% | 否決：馬可變差 |
+| r4 第 3 epoch | 209 | 0.56%／0.47% | 0.94% | 1.58% | 1.28% | 0.78% | 閘門否決（馬可），使用者決定採用（現役） |
 
 端到端是逐節 CER，各輪在當時的 recognized 上比較。r3 用 lr 0.0003，第 2 個 epoch 後 val 就一路下滑；r4 改 lr 0.0001。
 r4 的馬可差距全在 16:1 一節（兩個模型都讀成一串雜字，編輯數 10 → 13），其餘全面變好，存成
-`models/hinghua_r4e3_candidate.mlmodel` 待決定。
+`models/hinghua_r4e3_candidate.mlmodel`，使用者看過後決定採用（`hinghua_r4_best.mlmodel`）。
 
 原書印錯、會干擾切節的行（節號印錯或被裁掉、倒排字），只在 `recognized/<page>.json` 把 `text` 改成本意，
 印法留在 `printed_text`（`errata_by` 註明），標籤照印、不進訓練；Google 圖書浮水印與孤立頁碼殘字標成 footer。
