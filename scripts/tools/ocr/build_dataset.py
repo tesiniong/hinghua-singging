@@ -55,6 +55,15 @@ def main():
         json.dump({a["img"]: a["text"] for a in test_auto}, open(WORK / "dataset" / "pages_test_auto_labels.json", "w", encoding="utf-8"),
                   ensure_ascii=False, indent=0)
         print("test_auto", len(test_auto))
+        # --extra-labels <file> [--extra-filter agree|legal|all]：Claude 子代理轉寫的標籤（claude_labels.py），只進 train
+        if "--extra-labels" in sys.argv:
+            extra_path = sys.argv[sys.argv.index("--extra-labels") + 1]
+            mode = sys.argv[sys.argv.index("--extra-filter") + 1] if "--extra-filter" in sys.argv else "legal"
+            extra = json.load(open(extra_path, encoding="utf-8"))
+            keep = [e for e in extra if e["page"] not in TEST_PAGES and not e.get("header") and not e.get("footer")
+                    and (mode == "all" or (mode == "agree" and e.get("agree")) or (mode == "legal" and (e.get("legal") or e.get("agree"))))]
+            print("extra labels", len(keep), "of", len(extra), f"(filter={mode})")
+            train += keep
     else:
         auto = json.load(open(WORK / "labels" / "auto_labels.json", encoding="utf-8"))
         manual = json.load(open(WORK / "labels" / "manual_clean.json", encoding="utf-8"))

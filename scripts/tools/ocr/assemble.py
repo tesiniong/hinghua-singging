@@ -461,6 +461,9 @@ def normalize_capitals(text, lex, errata=()):
         core = nfc(core)
         if core and any(ch.isupper() for ch in core):
             forms = lex.get(strip_tones(core))
+            if forms:  # 正本裡偶見一兩次的寫法（Á̤-So 265 次、A̤-So 1 次）視為漏打，不算「正本也這樣寫」
+                total = sum(forms.values())
+                forms = {f: c for f, c in forms.items() if c > 2 or c / total >= 0.01}
             if forms and core not in forms:
                 cands = [f for f in forms if _only_adds_capital_tones(core, f)]
                 if len(cands) == 1:
