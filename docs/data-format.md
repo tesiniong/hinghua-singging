@@ -42,6 +42,9 @@
 
 ## `bible_data.json`
 
+`data/bible_data.json` 是完整一檔（縮排，供其他建置腳本讀）；網站用的是同樣結構、不縮排、依 `testament`
+分開的 `website/public/bible_data_ot.json`（`foreword`＋`ot`）與 `bible_data_nt.json`（`nt`）。
+
 ```json
 {
   "books": [{

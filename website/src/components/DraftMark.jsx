@@ -4,7 +4,7 @@ import './DraftMark.css';
 export const DRAFT_LABEL = 'OCR 辨識草稿，未經校對';
 
 /**
- * 節層級的草稿標記。flags 來自 bible_data.json 的 verse.rom_draft
+ * 節層級的草稿標記。flags 來自 bible_data_*.json 的 verse.rom_draft
  * （assemble.py 寫入時附上的校對旗標）；有旗標的節另加 ⚠，滑鼠移上可看疑點。
  * compact：放在上標節號旁時用，跟著節號的大小與位置。
  */

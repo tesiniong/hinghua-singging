@@ -8,15 +8,17 @@ function Home() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}bible_data.json`)
-      .then(response => {
+    // 經文分成「前言＋舊約」與「新約」兩檔（scripts/build/bible_data.py），平行載入後依序接起來
+    const load = name =>
+      fetch(`${import.meta.env.BASE_URL}${name}`).then(response => {
         if (!response.ok) {
           throw new Error('Failed to load bible data');
         }
         return response.json();
-      })
-      .then(data => {
-        setBibleData(data);
+      });
+    Promise.all([load('bible_data_ot.json'), load('bible_data_nt.json')])
+      .then(([ot, nt]) => {
+        setBibleData({ books: [...ot.books, ...nt.books] });
         setLoading(false);
       })
       .catch(err => {

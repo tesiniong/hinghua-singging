@@ -34,7 +34,8 @@ python scripts/build_all.py --skip site_icons
 **輸入**：`data/rom.txt`、`data/han.txt`、`data/foreword-en.txt`、`data/foreword-cpx.txt`、
 `data/ocr-draft.json`（OCR 草稿節的清單）
 **輸出**：`data/bible_data.json`、`data/bookList.json`、`website/public/stats.json`，
-並把相關 JSON 複製到 `website/public/`。
+並把相關 JSON 複製到 `website/public/`。網站讀的經文另外寫成不縮排的兩檔
+`website/public/bible_data_ot.json`（前言＋舊約）與 `bible_data_nt.json`（新約），由 `Home.jsx` 平行載入後合併。
 
 處理流程：
 
