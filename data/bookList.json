@@ -411,7 +411,7 @@
     "abbr": "徒",
     "chapters": 28,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Ló̤-mâ Náng Cṳ",
@@ -420,7 +420,7 @@
     "abbr": "羅",
     "chapters": 16,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Go̤-líng-do̤ Céng-cṳ",
@@ -438,7 +438,7 @@
     "abbr": "林後",
     "chapters": 13,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Ga-la̍h-ta̍i Cṳ",
@@ -447,7 +447,7 @@
     "abbr": "加",
     "chapters": 6,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Î-heo̍h-sê̤ Cṳ",
@@ -456,7 +456,7 @@
     "abbr": "弗",
     "chapters": 6,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Hi-li̍h-bî Náng Cṳ",
@@ -465,7 +465,7 @@
     "abbr": "腓",
     "chapters": 4,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Go̤-ló̤-sa̤ Náng Cṳ",
@@ -474,7 +474,7 @@
     "abbr": "西",
     "chapters": 4,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Tiah-sah-ló̤-ní-gia Náng Céng-cṳ",
@@ -483,7 +483,7 @@
     "abbr": "帖前",
     "chapters": 5,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Tiah-sah-ló̤-ní-gia Náng Hā̤u-cṳ",
@@ -501,7 +501,7 @@
     "abbr": "提前",
     "chapters": 6,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Dá̤-mó̤-ta̍i Hā̤u-cṳ",
@@ -510,7 +510,7 @@
     "abbr": "提後",
     "chapters": 4,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bô̤-ló̤ Gio̤̍ Dá̤-do̤ Cṳ",
@@ -537,7 +537,7 @@
     "abbr": "來",
     "chapters": 13,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Seo̍-dó Ngâ-go̤h Cṳ",
@@ -546,7 +546,7 @@
     "abbr": "雅",
     "chapters": 5,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bî-deh Céng-cṳ",
@@ -555,7 +555,7 @@
     "abbr": "彼前",
     "chapters": 5,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Bî-deh Hā̤u-cṳ",
@@ -573,7 +573,7 @@
     "abbr": "約一",
     "chapters": 5,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   },
   {
     "rom": "Io̤h-hāng Cī Cṳ",
@@ -609,6 +609,6 @@
     "abbr": "默",
     "chapters": 22,
     "testament": "nt",
-    "hasContent": false
+    "hasContent": true
   }
 ]
