@@ -449,6 +449,26 @@ def parse_structured_text(file_path):
 
 
 
+_ROM_SPLIT = re.compile(r"[\s.,;:!?'\"()\[\]…—\u201C\u201D\u2018\u2019]+")
+
+
+def compact_rom_only(book):
+    """網站用的書卷資料：純羅馬字的節省略 tokens（每個詞一筆空漢字，佔草稿節八成位元組）。
+    只有前端 RubyMode 的 romOnlyTokens 能切出完全相同結果的節才省略，其餘照舊。"""
+    out = dict(book, chapters=[])
+    for ch in book['chapters']:
+        secs = []
+        for s in ch['sections']:
+            if s.get('type') == 'verse' and not s.get('han') and s.get('rom'):
+                toks = s.get('tokens', [])
+                words = [w for w in _ROM_SPLIT.split(s['rom']) if w]
+                if all(t.get('type') == 'word' and not t.get('han') for t in toks) and [t['rom'] for t in toks] == words:
+                    s = {k: v for k, v in s.items() if k != 'tokens'}
+            secs.append(s)
+        out['chapters'].append(dict(ch, sections=secs))
+    return out
+
+
 def merge_and_generate_json(han_data, rom_data, output_file):
     """
     合併漢字和羅馬字資料，生成 bible_data.json
@@ -679,7 +699,7 @@ def merge_and_generate_json(han_data, rom_data, output_file):
         # 網站讀的經文分成「前言＋舊約」與「新約」兩檔、不縮排：單檔縮排版在新約補上 OCR 草稿後已超過 30 MB，
         # Cloudflare Pages 單檔上限 25 MiB。前端（Home.jsx）平行載入兩檔、依序接起來，書卷順序與單檔相同。
         for name, testaments in (('bible_data_ot.json', ('foreword', 'ot')), ('bible_data_nt.json', ('nt',))):
-            part = {"books": [b for b in books if b.get('testament') in testaments]}
+            part = {"books": [compact_rom_only(b) for b in books if b.get('testament') in testaments]}
             with open(website_public_dir / name, 'w', encoding='utf-8') as f:
                 json.dump(part, f, ensure_ascii=False, separators=(',', ':'))
             print(f"  [OK] {name}")

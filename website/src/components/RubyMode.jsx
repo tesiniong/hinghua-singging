@@ -1,6 +1,13 @@
 import './RubyMode.css';
 import DraftMark from './DraftMark';
 
+// 純羅馬字的節，網站資料省略了 tokens（scripts/build/bible_data.py 的 compact_rom_only），
+// 這裡照 tokenize_rom 的規則補回：空白與標點斷詞、標點不保留，連字號留在詞內。
+const ROM_SPLIT = /[\s.,;:!?'"()[\]…—\u201C\u201D\u2018\u2019]+/;
+const romOnlyTokens = (rom) =>
+  (rom || '').split(ROM_SPLIT).filter(Boolean).map(w => ({ type: 'word', han: '', rom: w }));
+const verseTokens = (verse) => verse.tokens ?? romOnlyTokens(verse.rom);
+
 function RubyMode({ chapter, pageOcrResults, bookName, isForeword }) {
   if (!chapter || !chapter.sections) {
     return <div>沒有經文資料</div>;
@@ -205,8 +212,8 @@ function RubyMode({ chapter, pageOcrResults, bookName, isForeword }) {
           </sup>
         )}
         {verse.rom_draft
-          ? <span className="rom-draft">{renderRubyTokens(verse.tokens, verse.han)}</span>
-          : renderRubyTokens(verse.tokens, verse.han)}
+          ? <span className="rom-draft">{renderRubyTokens(verseTokens(verse), verse.han)}</span>
+          : renderRubyTokens(verseTokens(verse), verse.han)}
       </>
     );
   }

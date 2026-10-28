@@ -44,6 +44,7 @@
 
 `data/bible_data.json` 是完整一檔（縮排，供其他建置腳本讀）；網站用的是同樣結構、不縮排、依 `testament`
 分開的 `website/public/bible_data_ot.json`（`foreword`＋`ot`）與 `bible_data_nt.json`（`nt`）。
+網站檔裡純羅馬字的節省略 `tokens`（`compact_rom_only`，只在前端 `RubyMode` 切得出完全相同結果時才省略），由前端照 `tokenize_rom` 的規則補回。
 
 ```json
 {
