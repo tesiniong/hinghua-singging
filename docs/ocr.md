@@ -285,6 +285,70 @@ D（標點空格），輸出附掃描裁圖的 `recognized/proofread.html`。校
 `scripts/tools/check_rom_syllables.py --html recognized/syllable_check.html` 另列出正本裡不合法的音節
 （多個調符、調符位置、漏連字號），附 OCR 讀法與裁圖，用同樣方式校對後直接改 rom.txt。
 
+## Opus 子代理校正迴圈
+
+沒有人工正本的頁，用 Claude Code 的 Opus 子代理看行圖修正 kraken 草稿（「B 模式」）：子代理只看切條圖與
+該行草稿，不看任何正本。創世記測試頁 172 行上 kraken 單獨 CER 0.67%／整行 82.6%，B 模式 0.43%／89.5%；
+從零看圖轉寫反而較差（0.85%）。修好的行同時是新草稿與新訓練標籤，模型變好後再用它重辨識其餘頁，循環。
+
+每兩頁一個子代理，一個週期：
+
+```bash
+source ~/siniong/projects/env.sh                       # DGX；見「DGX 環境」
+python $R/make_strips.py --pages 1194 1197             # → claude_strips/<page>/strip_NN.png（每條 8 行，1×）＋ manifest.json
+# 派子代理：Agent 工具，general-purpose、model opus，提示範本 hinghua-ocr-work/claude_prompt_B.md
+#   （{{PAGES}}、{{DIR}}；orch/prompt_template.txt 是實際用的版本，多一條「scratchpad 用子資料夾」）
+#   子代理寫 claude_strips/<page>/result.json（id → 修正文字）與 changes.json（改了哪些、理由）
+python $R/claude_labels.py --pages 1194 1197 --merge   # → labels/claude_labels.json（含 agree／legal 旗標）
+python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized/<page>.json，source=claude，原文留在 kraken_text
+```
+
+派工、監看、重訓的膠水程式在工作目錄的 `orch/`（不在 repo；`orch/RUNBOOK.md` 是操作手冊）：
+
+- `orch.py`：佇列與狀態（`next`／`prep`／`sent`／`status`／`finish`／`allow`／`progress`）。`allow` 依 `PACE.txt`
+  （每小時頁數）算滾動 60 分鐘內還能送幾頁；`finish` 做上面最後兩步，result.json 缺超過 3 個 id 就退回重派。
+- `wait_slot.sh`：背景等候，有空檔（SLOT）、子代理卡住（STALE：result.json 與 transcript 都不動）或訓練出錯時返回。
+  監看一律看檔案，不信子代理的口頭進度。
+- `fix_dups.py`、`fix_heads.py --apply`：子代理常把重複的放大首字框抄成兩次、把沒標記的頁眉當內文；
+  前者把重複行清空，後者把頁眉行標成 header 並排除訓練。寫草稿前全部重跑一次。
+- `exclude_ids.txt`：不進訓練的行（一框兩行、重複框、符號落在框外、子代理不確定、靠節號序列硬猜的數字、原書印錯）。
+  `train_round.py` 另外用理由欄的關鍵字（uncertain、crop、forced by sequence…）排除。
+- `train_round.py N 現役模型`：`build_dataset.py --page-crops --from-recognized --extra-labels labels/claude_labels.json`，
+  只收合法音節的行，再 `ketos train -i 現役模型 … -r 0.0003 --augment --lag 5 --min-epochs 3`（其餘同第三階段）。
+- `gate.py 新模型 rN --procs 4`：閘門，在影子目錄重辨識評估頁，不動正式 `recognized/`。測試集 beam 與貪婪 CER
+  都不得比現役差（至少一項嚴格變好），端到端創世記 1–20、馬太、馬可、約翰逐節 CER 都不得變差。
+- `rerec.py 模型 頁單 行程數 rN`：採用後重辨識；`source=="claude"` 的頁永遠不覆寫。CUDA 初始化失敗（見下）會自動重試。
+- `write_drafts.py --books nt`：每卷 `assemble.py --chapters 1-N --write --overwrite-draft`，之後 `build_all.py`。
+- `qc_make.py`／`qc_score.py`：品質抽查。隨機抽 10 個修改，另派子代理在不知道哪個是原稿的情況下看圖判斷 A／B 哪個對。
+
+成本與節奏：每兩頁約 31 萬 token、約 23 分鐘；同時跑 4–5 個子代理，一小時 20–26 頁。2026-10-28 一天的
+數字（頁數、token、品質抽查、各輪模型）記在 `docs/status-history.md`，逐輪細節在工作目錄的 `ROUNDS.md`。
+
+子代理常見的錯與因應：
+
+- 裁圖下緣只留 8 px，下一行的調符伸進來，看起來像本行的下圓點；提示裡有警告，但仍偶有誤加。
+  `make_strips.py` 的下緣留白應加大（還沒改）。
+- 行框切錯（一框兩行、整行沒有框）時，子代理只能抄到框裡那一行。已知：1221（058、083 一框兩行）、
+  1298（使徒行傳 4 章，055 與 056 之間整行沒有框）、1388（加拉太書，055–077 切割失敗、漏行）。這幾處草稿缺字，要人工對圖補。
+- 小字節號的 3／8、1／7、0／6：子代理比 kraken 好，但磨損處仍會依前後節號推斷；這類行不進訓練。
+
+## DGX 環境
+
+2026-10-28 起 OCR 在 DGX Spark 上跑（筆電路徑 `~/projects/` 換成 `~/siniong/projects/`）：
+
+- `source ~/siniong/projects/env.sh`：啟用 venv `hinghua-ocr-env`（python 3.12、torch 2.9.0+cu130、kraken 6.0.3、
+  albumentations 2.0.8——`ketos --augment` 需要，`pip freeze` 存在 `hinghua-ocr-env-freeze-20261028.txt`），
+  設好 `HINGHUA_OCR_*` 與 `$R`（OCR 腳本目錄），並 cd 到 `hinghua-ocr-work/`。沒有 PaddleOCR，舊式 `make_labels.py`
+  （不帶 `--from-recognized`）不能用；沒有 openpyxl，`build_all.py` 會略過 `rhyme_table`（只讀 Excel，不影響其他產物）。
+- GPU 與他人共用，不要殺別人的行程。統一記憶體：同時啟動多個 kraken 行程常在 CUDA 初始化時 OOM，啟動要錯開
+  （`rerec.py` 會自動重試）。全本 1,473 頁 8 個行程約 45 分鐘；重辨識 1,300 頁約 30 分鐘；訓練每個 epoch 9–11 分鐘
+  （2.2–2.9 萬行）；閘門約 6 分鐘。
+- 長工作一律 `setsid nohup … > log 2>&1 < /dev/null &`；`recognize.py` 的 stdout 是區塊緩衝，看輸出檔 mtime 判斷進度。
+- kraken 的去彎曲在訓練的 DataLoader 裡沒有補白邊重試，遇到壞圖整個訓練崩潰（1378_033）；
+  `orch/scan_dewarp.py` 先掃出這種圖，列進 `orch/dewarp_bad.txt` 排除。
+- DGX 沒有 git 身分與 GitHub 憑證：commit 用 `git -c user.name=… -c user.email=…`，不推。
+  筆電拉取：`git remote add dgx ssh://dgx_spark/home/ciaadmin/siniong/projects/hinghua-singging && git fetch dgx ocr-pipeline`。
+
 ## 已知限制
 
 - 行框來自 `buc_ocr` 專案的切割，只在本地修補（合併碎片、補漏行）；若要整頁重切，需重跑該專案的 `batch_segmentation.py`。
