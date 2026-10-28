@@ -31,6 +31,10 @@
 
 四福音書對既有正本：馬太 517 節 CER 1.8%／整節 65%／兩字元內 91%，馬可 1.3%／76%，約翰 1.1%／72%／95%。
 
+之後再用 Opus 子代理校正的標籤續訓兩輪（見「Opus 子代理校正迴圈」），現役模型是 `hinghua_r2_best.mlmodel`：
+測試頁貪婪 0.63%／整行 84.3%、beam 0.51%／86.8%；端到端創世記 1–20 逐節 0.96%／整節 82%，馬太 1.62%，馬可 1.21%，約翰 1.03%。
+下面各節的數字與指令仍以 `hinghua_pages3_best` 為準，換成 r2 即可。
+
 印刷清晰的章節逐節 CER 在 1% 上下，磨損頁（創世記 6–10、18）明顯較差。
 
 ## 素材與目錄
@@ -214,7 +218,7 @@ kraken 預設逐格取最大機率（貪婪解碼），會吐出 `da̤̍u̍h`（
 cd ~/projects/hinghua-ocr-work
 K=~/miniconda3/envs/hinghua-ocr/bin; R=<repo>/scripts/tools/ocr
 python -c "..."                                  # 用 assemble.pages_for 查該章節所在頁碼，或直接看 page-ocr-results.json
-$K/python $R/recognize.py -m models/hinghua_pages3_best.mlmodel --pages 0049-0071
+$K/python $R/recognize.py -m models/hinghua_r2_best.mlmodel --pages 0049-0071
 # 頁數多時分批並行（例如每 12 頁一個程序），一頁約 10 秒
 python $R/assemble.py --book Genesis --chapters 34-50            # 先只看報告
 python $R/assemble.py --book Genesis --chapters 34-50 --write    # 確認後填入空節
@@ -321,14 +325,32 @@ python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized
 - `write_drafts.py --books nt`：每卷 `assemble.py --chapters 1-N --write --overwrite-draft`，之後 `build_all.py`。
 - `qc_make.py`／`qc_score.py`：品質抽查。隨機抽 10 個修改，另派子代理在不知道哪個是原稿的情況下看圖判斷 A／B 哪個對。
 
-成本與節奏：每兩頁約 31 萬 token、約 23 分鐘；同時跑 4–5 個子代理，一小時 20–26 頁。2026-10-28 一天的
-數字（頁數、token、品質抽查、各輪模型）記在 `docs/status-history.md`，逐輪細節在工作目錄的 `ROUNDS.md`。
+成本與節奏：每兩頁約 30 萬 token、約 20 分鐘；同時跑 4–6 個子代理，一小時 20–26 頁。
+盲測抽查（每小時抽 10 個修改，另一個子代理不知道哪個是原稿）累計 90 題：80 修對、3 修壞、4 兩者皆錯、3 無法判斷。
+2026-10-28 一天的數字記在 `docs/status-history.md`，逐輪細節在工作目錄的 `ROUNDS.md`。
+
+續訓結果（每輪都要過閘門）：
+
+| 模型 | Claude 頁 | 測試集 greedy／beam | 創世記 1–20 | 馬太 | 馬可 | 約翰 | |
+|---|---|---|---|---|---|---|---|
+| pages3 | — | 1.05%／0.83% | 1.10% | 1.77% | 1.32% | 1.05% | 起點 |
+| r1 | 48 | 0.82%／0.66% | 1.03% | 1.72% | 1.30% | 0.91% | 採用 |
+| r2 | 102 | 0.63%／0.51% | 0.96% | 1.62% | 1.21% | 1.03% | 採用（現役） |
+| r3 | 156 | 0.63%／0.51% | 0.97% | 1.62% | 1.13% | 0.90% | 否決：測試集持平 |
+| r4 第 3 epoch | 209 | 0.56%／0.47% | 0.94% | 1.58% | 1.28% | 0.78% | 否決：馬可變差 |
+
+端到端是逐節 CER，各輪在當時的 recognized 上比較。r3 用 lr 0.0003，第 2 個 epoch 後 val 就一路下滑；r4 改 lr 0.0001。
+r4 的馬可差距全在 16:1 一節（兩個模型都讀成一串雜字，編輯數 10 → 13），其餘全面變好，存成
+`models/hinghua_r4e3_candidate.mlmodel` 待決定。
+
+原書印錯、會干擾切節的行（節號印錯或被裁掉、倒排字），只在 `recognized/<page>.json` 把 `text` 改成本意，
+印法留在 `printed_text`（`errata_by` 註明），標籤照印、不進訓練；Google 圖書浮水印與孤立頁碼殘字標成 footer。
 
 子代理常見的錯與因應：
 
 - 裁圖下緣只留 8 px，下一行的調符伸進來，看起來像本行的下圓點；提示裡有警告，但仍偶有誤加。
   `make_strips.py` 的下緣留白應加大（還沒改）。
-- 行框切錯（一框兩行、整行沒有框）時，子代理只能抄到框裡那一行。已知：1221（058、083 一框兩行）、
+- 行框切錯（一框兩行、整行沒有框）時，子代理只能抄到框裡那一行。已知：1221（058、083）、1445（080、084）一框兩行，
   1298（使徒行傳 4 章，055 與 056 之間整行沒有框）、1388（加拉太書，055–077 切割失敗、漏行）。這幾處草稿缺字，要人工對圖補。
 - 小字節號的 3／8、1／7、0／6：子代理比 kraken 好，但磨損處仍會依前後節號推斷；這類行不進訓練。
 
@@ -337,7 +359,7 @@ python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized
 2026-10-28 起 OCR 在 DGX Spark 上跑（筆電路徑 `~/projects/` 換成 `~/siniong/projects/`）：
 
 - `source ~/siniong/projects/env.sh`：啟用 venv `hinghua-ocr-env`（python 3.12、torch 2.9.0+cu130、kraken 6.0.3、
-  albumentations 2.0.8——`ketos --augment` 需要，`pip freeze` 存在 `hinghua-ocr-env-freeze-20261028.txt`），
+  albumentations 2.0.8——`ketos --augment` 需要，`pip freeze` 存在 `~/siniong/projects/hinghua-ocr-env-freeze-20261028.txt`），
   設好 `HINGHUA_OCR_*` 與 `$R`（OCR 腳本目錄），並 cd 到 `hinghua-ocr-work/`。沒有 PaddleOCR，舊式 `make_labels.py`
   （不帶 `--from-recognized`）不能用；沒有 openpyxl，`build_all.py` 會略過 `rhyme_table`（只讀 Excel，不影響其他產物）。
 - GPU 與他人共用，不要殺別人的行程。統一記憶體：同時啟動多個 kraken 行程常在 CUDA 初始化時 OOM，啟動要錯開
