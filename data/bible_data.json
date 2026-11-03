@@ -26950,7 +26950,7 @@
             {
               "type": "verse",
               "verse": 21,
-              "rom": "Dā̤-sā̤uⁿ go̤h-lūi ua̍h ē mo̍ih-nō̤, boi ē câ̤u, táu-saⁿ, iâ-siu̍, gah dôiⁿ-dāng dā̤-lō̤ ē táng-hiō̤, léng náng-lui, deo ci̍ng sî kṳ̍. ",
+              "rom": "Dā̤-sā̤uⁿ go̤h-lūi ua̍h ē mo̍ih-nō̤, boi ē câ̤u, táu-saⁿ, iâ-siu̍, gah dôiⁿ-dāng dā̤-lō̤ ē táng-hiō̤, léng náng-lūi, deo ci̍ng sî kṳ̍.",
               "han": "地上各類活其物乇、飛其鳥、頭牲、野獸佮動彈地道其蟲蟻，連儂類都盡死去。",
               "tokens": [
                 {
@@ -27072,7 +27072,7 @@
                 {
                   "type": "word",
                   "han": "儂類",
-                  "rom": "náng-lui",
+                  "rom": "náng-lūi",
                   "form": "phrase"
                 },
                 {
@@ -30560,13 +30560,13 @@
             {
               "type": "verse",
               "verse": 3,
-              "rom": "Go̤h-cêng ū ua̍h-miā ā̤ dôiⁿ-dāng ē mo̍ih-nō̤, deo seo̍ keoh dṳ̂ sia̍h; Guâ cio̤ng lô̤ng-cô̤ng seo̍ dṳ̂, chā̤uⁿ seo̍ cha̍i-se̤ keoh dṳ̂ seo̍h-ā̤uⁿ.",
+              "rom": "Go̤h-cê̤ng ū ua̍h-miā ā̤ dôiⁿ-dāng ē mo̍ih-nō̤, deo seo̍ keoh dṳ̂ sia̍h; Guâ cio̤ng ló̤ng-cô̤ng seo̍ dṳ̂, chā̤uⁿ seo̍ cha̍i-se̤ keoh dṳ̂ seo̍h-ā̤uⁿ.",
               "han": "各種有活命會轉動其物乇，都賜乞汝食，我將攏總賜汝，像賜菜蔬乞汝蜀樣。",
               "tokens": [
                 {
                   "type": "word",
                   "han": "各種",
-                  "rom": "Go̤h-cêng",
+                  "rom": "Go̤h-cê̤ng",
                   "form": "phrase"
                 },
                 {
@@ -30660,7 +30660,7 @@
                 {
                   "type": "word",
                   "han": "攏總",
-                  "rom": "lô̤ng-cô̤ng",
+                  "rom": "ló̤ng-cô̤ng",
                   "form": "phrase"
                 },
                 {
@@ -64002,7 +64002,7 @@
             {
               "type": "verse",
               "verse": 30,
-              "rom": "A̍-beh-la̍h-hâng buh gô̤ng, Ngōi Cṳ̂ beó siū-ki̍, é̤ng guâ ca̍i gô̤ng, Seh-seô siáⁿ do̤-ng gṳ̄-da̤u̍h ū so̤ⁿ-se̍h ga̤-mńgdeoh seh-na lē? I̍ng gô̤ng, Guâ nō̤ ū gṳ̄-da̤u̍h so̤ⁿ-se̍h gá̤, Guâ iā n̄g ceo̍ ca̤̍ seō.",
+              "rom": "A̍-beh-la̍h-hâng buh gô̤ng, Ngōi Cṳ̂ beó siū-ki̍, é̤ng guâ ca̍i gô̤ng, Seh-seô siáⁿ do̤-ng gṳ̄-da̤u̍h ū so̤ⁿ-se̍h gá̤, deoh seh-na lē? I̍ng gô̤ng, Guâ nō̤ ū gṳ̄-da̤u̍h so̤ⁿ-se̍h gá̤, Guâ iā n̄g ceo̍ ca̤̍ seō.",
               "han": "亞伯拉罕複講：“願主無受氣，容我再講。設使城當央遇着有三十個，底怎生咧？”應講：“我若有遇着三十個，我亦毋做這事。”",
               "tokens": [
                 {
@@ -64129,9 +64129,20 @@
                 },
                 {
                   "type": "word",
-                  "han": "個底",
-                  "rom": "ga̤-mńgdeoh",
-                  "form": "phrase"
+                  "han": "個",
+                  "rom": "gá̤",
+                  "form": "single"
+                },
+                {
+                  "type": "punct",
+                  "han": "，",
+                  "rom": ""
+                },
+                {
+                  "type": "word",
+                  "han": "底",
+                  "rom": "deoh",
+                  "form": "single"
                 },
                 {
                   "type": "word",
@@ -1309919,38 +1309930,38 @@
             {
               "type": "verse",
               "verse": 26,
-              "rom": "Á̤-la̍h-be̍hbuh teô ā lāu-mâ miá A̍-taⁿ-la̍h, i sī O̤-náng ē ná̤u-lâ̤.",
+              "rom": "Á̤-la̍h-be̍h buh teô ā lāu-mâ miá A̍-taⁿ-la̍h, i sī O̤-náng ē ná̤u-lâ̤.",
               "han": "耶喇滅複討喇老嬤，各亞他喇，伊是阿南其娘嬭。",
               "tokens": [
                 {
                   "type": "word",
                   "han": "耶喇滅",
-                  "rom": "Á̤-la̍h-be̍hbuh",
+                  "rom": "Á̤-la̍h-be̍h",
                   "form": "phrase"
                 },
                 {
                   "type": "word",
                   "han": "複",
-                  "rom": "teô",
+                  "rom": "buh",
                   "form": "single"
                 },
                 {
                   "type": "word",
                   "han": "討",
+                  "rom": "teô",
+                  "form": "single"
+                },
+                {
+                  "type": "word",
+                  "han": "喇",
                   "rom": "ā",
                   "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "喇老",
+                  "han": "老嬤",
                   "rom": "lāu-mâ",
                   "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "嬤",
-                  "rom": "miá",
-                  "form": "single"
                 },
                 {
                   "type": "punct",
@@ -1309959,15 +1309970,15 @@
                 },
                 {
                   "type": "word",
-                  "han": "各亞他",
-                  "rom": "A̍-taⁿ-la̍h",
-                  "form": "phrase"
+                  "han": "各",
+                  "rom": "miá",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "喇",
-                  "rom": "i",
-                  "form": "single"
+                  "han": "亞他喇",
+                  "rom": "A̍-taⁿ-la̍h",
+                  "form": "phrase"
                 },
                 {
                   "type": "punct",
@@ -1309977,26 +1309988,37 @@
                 {
                   "type": "word",
                   "han": "伊",
+                  "rom": "i",
+                  "form": "single"
+                },
+                {
+                  "type": "word",
+                  "han": "是",
                   "rom": "sī",
                   "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "是阿",
+                  "han": "阿南",
                   "rom": "O̤-náng",
                   "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "南",
+                  "han": "其",
                   "rom": "ē",
                   "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "其娘",
+                  "han": "娘嬭",
                   "rom": "ná̤u-lâ̤",
                   "form": "phrase"
+                },
+                {
+                  "type": "punct",
+                  "han": "。",
+                  "rom": ""
                 }
               ]
             },
@@ -2028702,7 +2028724,7 @@
             {
               "type": "verse",
               "verse": 10,
-              "rom": "Háng guâ ma̍h-ciu sê̤ a̍i-dí ē, deo n̄g gi̍ng-cî i; ing guâ gi̍-céng ló̤-kô ceo̍ gang-hu, guâ sing-lî hiô̤ng ang-lo̤̍h iā sī ha̍h-gímuâca̤̍ sī guâ iú ih-cheh ló̤-kô sê̤ deh ē heōng-nō̤.",
+              "rom": "Háng guâ ma̍h-ciu sê̤ a̍i-dí ē, deo n̄g gi̍ng-cî i; sing-lî sê̤ lo̤̍h ē iā n̄g gi̍ng-cî i; ing guâ gi̍-céng ló̤-kô ceo̍ gang-hu, guâ sing-lî hiô̤ng ang-lo̤̍h iā sī ha̍h-gí, ca̤̍ sī guâ iú ih-cheh ló̤-kô sê̤ deh ē heōng-nō̤.",
               "han": "",
               "tokens": [
                 {
@@ -2028739,6 +2028761,46 @@
                   "type": "word",
                   "han": "",
                   "rom": "deo"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "n̄g"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "gi̍ng-cî"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "i"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "sing-lî"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "sê̤"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "lo̤̍h"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ē"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "iā"
                 },
                 {
                   "type": "word",
@@ -2028818,7 +2028880,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ha̍h-gímuâca̤̍"
+                  "rom": "ha̍h-gí"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ca̤̍"
                 },
                 {
                   "type": "word",
@@ -2029043,7 +2029110,7 @@
             {
               "type": "verse",
               "verse": 12,
-              "rom": "Guâ sing-lî cuh dôiⁿ siô̤ng di̍-hā̤, gó̤ng-mō̤ng, gṳ́-cheông: ing guâ gi̍-céng ceo̍ ó̤ng, î-hā̤u ciah go̤h-ūi ē náng ā̤ ceo̍ seo̍h-moi lē? beoh-go̤̍ ce-i beh-náng sê̤ ceo̍ lâ̤u ē cuh sī.",
+              "rom": "Guâ sing-lî cuh dôiⁿ siô̤ng di̍-hā̤, gó̤ng-mō̤ng, gṳ́-cheông: ing guâ gi̍-céng ceo̍ ó̤ng, î-hā̤u ciah go̤h-ūi ē náng ā̤ ceo̍ seo̍h-moi lē? beoh-go̤̍ ceo̍ beh-náng sê̤ ceo̍ lâ̤u ē cuh sī.",
               "han": "",
               "tokens": [
                 {
@@ -2029164,7 +2029231,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ce-i"
+                  "rom": "ceo̍"
                 },
                 {
                   "type": "word",
@@ -2836391,7 +2836458,7 @@
             {
               "type": "verse",
               "verse": 21,
-              "rom": "I beóh saⁿ giô̤ⁿ, da̤u̍h heō miá I ga̤̍u Á̤-So, ing beoh giu̍ I bā-sa̍ⁿ leo̍h cōi-o̤h do̤-ng.",
+              "rom": "I beoh saⁿ giô̤ⁿ, da̤u̍h heō miá I ga̤̍u Á̤-So, ing beoh giu̍ I bā-sa̍ⁿ leo̍h cōi-o̤h do̤-ng.",
               "han": "",
               "tokens": [
                 {
@@ -2836402,7 +2836469,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "beóh"
+                  "rom": "beoh"
                 },
                 {
                   "type": "word",
@@ -2836572,7 +2836639,7 @@
             {
               "type": "verse",
               "verse": 23,
-              "rom": "Sîng-ná̤u-giô̤ⁿ beoh dua̍-sing saⁿ giô̤ⁿ, náng beóh ching I miá Î-mâ-dōi-lī, huang-i̍h cuh sī Siō̤ng-Da̤̍ gah guâ-go̤h-náng seo̍h-dui.",
+              "rom": "Sîng-ná̤u-giô̤ⁿ beoh dua̍-sing saⁿ giô̤ⁿ, náng beoh ching I miá Î-mâ-dōi-lī, huang-i̍h cuh sī Siō̤ng-Da̤̍ gah guâ-go̤h-náng seo̍h-dui.",
               "han": "",
               "tokens": [
                 {
@@ -2836608,7 +2836675,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "beóh"
+                  "rom": "beoh"
                 },
                 {
                   "type": "word",
@@ -2837122,7 +2837189,7 @@
             {
               "type": "verse",
               "verse": 4,
-              "rom": "Cuh dā̤u ce̤̍ng ca̤̍-si-diô̤ng, gá̤h míng-gang ta̍h-cṳ-náng, ka̍ng i gô̤ng, Gi-Do̤h ing-gai saⁿ leo̍h seo̍h-moi ūi-chṳ̍?",
+              "rom": "Cuh dā̤u ce̤̍ng ca̤̍-si-diô̤ng, gah míng-gang ta̍h-cṳ-náng, ka̍ng i gô̤ng, Gi-Do̤h ing-gai saⁿ leo̍h seo̍h-moi ūi-chṳ̍?",
               "han": "",
               "tokens": [
                 {
@@ -2837148,7 +2837215,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gá̤h"
+                  "rom": "gah"
                 },
                 {
                   "type": "word",
@@ -2837283,7 +2837350,7 @@
             {
               "type": "verse",
               "verse": 6,
-              "rom": "Iú-ta̍i dā Beh-lī-héng ā! dṳ̂ deó Iú-ta̍i hû gā̤ⁿ do̤-ng, n̄g-sī da̍i sa̤̍ ē, ing-ūi beoh ū go̤h-geong iú dṳ̂ hiô̤ do̍ung cheoh, ta̤̍h n̍g guâ Î-seh-le̍h bā-sa̍ⁿ.",
+              "rom": "Iú-ta̍i dā Beh-lī-héng ā! dṳ̂ deó Iú-ta̍i hû gā̤ⁿ do̤-ng, n̄g-sī da̍i sa̤̍ ē, ing-ūi beoh ū go̤h-geong iú dṳ̂ hiô̤ do̤-ng cheoh, ta̤̍h n̍g guâ Î-seh-le̍h bā-sa̍ⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -2837394,7 +2837461,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "do̍ung"
+                  "rom": "do̤-ng"
                 },
                 {
                   "type": "word",
@@ -2837647,7 +2837714,7 @@
             {
               "type": "verse",
               "verse": 9,
-              "rom": "Bo̤h-seō hō̤ng ó̤ng ē mīng-līng cuh kṳ̍l i leo̍h dang-ha̤̍uⁿ sê̤ kua̍ⁿ-gi̍ng ē chaⁿ, heoh-céng deó táu-sá̤ⁿ chio̤̍-dō, ga̍u ca̤̍ da̍i-giô̤ⁿ ē sê̤-cāi, cuh hē̤ I dêng-ni̍.",
+              "rom": "Bo̤h-seō hō̤ng ó̤ng ē mīng-līng cuh kṳ̍; i leo̍h dang-ha̤̍uⁿ sê̤ kua̍ⁿ-gi̍ng ē chaⁿ, heoh-céng deó táu-sá̤ⁿ chio̤̍-dō, ga̍u ca̤̍ da̍i-giô̤ⁿ ē sê̤-cāi, cuh hē̤ I dêng-ni̍.",
               "han": "",
               "tokens": [
                 {
@@ -2837683,7 +2837750,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "kṳ̍l"
+                  "rom": "kṳ̍"
                 },
                 {
                   "type": "word",
@@ -2838478,7 +2838545,7 @@
             {
               "type": "verse",
               "verse": 16,
-              "rom": "Hi-leo̍h cai ga̍i keoh bo̤h-seō pe̍ng, cīng siū-ki̍, sâi náng cio̤ng Beh-lī-héng léng si̍-gîng sê̤ ū ē dah-bo-giô̤ⁿ, bíng i do̤ng-sió̤ng ka̍ng bo̤h-seō ē sí-cā̤, háng cé̤ng n̄ng ho̍i î-ō̤ ē cīng-héng tái kṳ̍.",
+              "rom": "Hi-leo̍h cai ga̍i keoh bo̤h-seō pe̍ng, cīng siū-ki̍, sâi náng cio̤ng Beh-lī-héng léng si̍-gîng sê̤ ū ē dah-bo-giô̤ⁿ, bíng i do̤ng-sió̤ng ka̍ng bo̤h-seō ē sí-cā̤, háng cé̤ng nn̄g ho̍i î-ō̤ ē cīng-héng tái kṳ̍.",
               "han": "",
               "tokens": [
                 {
@@ -2838619,7 +2838686,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "n̄ng"
+                  "rom": "nn̄g"
                 },
                 {
                   "type": "word",
@@ -2838656,7 +2838723,7 @@
             {
               "type": "verse",
               "verse": 17,
-              "rom": "Bíng ah-na, i̍ng-ngiāng sendi Á̤-lī-bî ē uā, gô̤ng,",
+              "rom": "Bíng ah-na, i̍ng-ngiāng seng-di Á̤-lī-bî ē uā, gô̤ng,",
               "han": "",
               "tokens": [
                 {
@@ -2838677,7 +2838744,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "sendi"
+                  "rom": "seng-di"
                 },
                 {
                   "type": "word",
@@ -2838905,7 +2838972,7 @@
             {
               "type": "verse",
               "verse": 20,
-              "rom": "Bā-kî, dṳ̂a̍ da̍i-giô̤ⁿ gá̤h I ná̤u-lâ̤, kṳ̍ Î-seh-le̍h dā̤-ho̤ng, i̍ng-ngiāngg a̍-dí tái da̍i-giô̤ⁿ ē náng î-ging sî kṳ̍,",
+              "rom": "Bā-kî, dua̍ da̍i-giô̤ⁿ gah I ná̤u-lâ̤, kṳ̍ Î-seh-le̍h dā̤-ho̤ng, ing a̍i-dí tái da̍i-giô̤ⁿ ē náng î-ging sî kṳ̍,",
               "han": "",
               "tokens": [
                 {
@@ -2838916,7 +2838983,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "dṳ̂a̍"
+                  "rom": "dua̍"
                 },
                 {
                   "type": "word",
@@ -2838926,7 +2838993,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gá̤h"
+                  "rom": "gah"
                 },
                 {
                   "type": "word",
@@ -2838956,12 +2839023,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "i̍ng-ngiāngg"
+                  "rom": "ing"
                 },
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "a̍-dí"
+                  "rom": "a̍i-dí"
                 },
                 {
                   "type": "word",
@@ -2839450,7 +2839517,7 @@
             {
               "type": "verse",
               "verse": 3,
-              "rom": "Ca̤̍ náng cuh sī seng-di Î-se̤̍-a̍ sê̤ cî ē sê̤ cî ē, gô̤ng, Deó ko̤̍ng-iâ ū náng ē siaⁿ-ing gá̤a̍u gô̤ng, Ṳ̄-bī Cṳ̂ ē dō, siu-di̍h I ē dō-giô̤ⁿ.",
+              "rom": "Ca̤̍ náng cuh sī seng-di Î-se̤̍-a̍ sê̤ cî ē, gô̤ng, Deó ko̤̍ng-iâ ū náng ē siaⁿ-ing ga̤̍u gô̤ng, Ṳ̄-bī Cṳ̂ ē dō, siu-di̍h I ē dō-giô̤ⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -2839482,21 +2839549,6 @@
                   "type": "word",
                   "han": "",
                   "rom": "Î-se̤̍-a̍"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "sê̤"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "cî"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ē"
                 },
                 {
                   "type": "word",
@@ -2839551,7 +2839603,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gá̤a̍u"
+                  "rom": "ga̤̍u"
                 },
                 {
                   "type": "word",
@@ -2839990,7 +2840042,7 @@
             {
               "type": "verse",
               "verse": 8,
-              "rom": "Go̍-cheô da̤u̍h geh go̍ih-cî, ta̤̍h bâ̤u-míng hôi-cōi gâ-go̤̍.",
+              "rom": "Go̍-cheô da̤u̍h geh go̍ih-cî, ta̤̍h bâ̤u-míng hôi-cōi gâi-go̤̍.",
               "han": "",
               "tokens": [
                 {
@@ -2840031,7 +2840083,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gâ-go̤̍"
+                  "rom": "gâi-go̤̍"
                 }
               ]
             },
@@ -2840279,7 +2840331,7 @@
             {
               "type": "verse",
               "verse": 11,
-              "rom": "Nō̤ guâ ē̤ng cûi si-sâ̤-lâ̤ leo̍h dṳ̂, sī sâi dṳ̂ hôi-cōi gâ-go̤; nō̤ deō-bôi guâ lí ē, ho̤h ā̤ ió̤ guâ, cuh guâ ta̤̍ I ta̤̍h á̤; guâ iā n̄g de̤̍ng-sâi; I beoh ē̤ng Si̍ng-Síng gah hôi si-sâ̤-lâ̤ leo̍h dṳ̂.",
+              "rom": "Nō̤ guâ ē̤ng cûi si-sâ̤-lâ̤ leo̍h dṳ̂, sī sâi dṳ̂ hôi-cōi gâi-go̤̍; nō̤ deō-bôi guâ lí ē, ho̤h ā̤ ió̤ⁿ guâ, cuh guâ ta̤̍ I ta̤̍h á̤; guâ iā n̄g de̤̍ng-sâi; I beoh ē̤ng Si̍ng-Síng gah hôi si-sâ̤-lâ̤ leo̍h dṳ̂.",
               "han": "",
               "tokens": [
                 {
@@ -2840340,7 +2840392,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gâ-go̤"
+                  "rom": "gâi-go̤̍"
                 },
                 {
                   "type": "word",
@@ -2840380,7 +2840432,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ió̤"
+                  "rom": "ió̤ⁿ"
                 },
                 {
                   "type": "word",
@@ -2841911,7 +2841963,7 @@
             {
               "type": "verse",
               "verse": 9,
-              "rom": "gô̤ng, Dṳ̂ nō̤ pah ciâ ba̍i guâ, guâ cuh ta̤̍h cca ló̤ng-cô̤ng ē mo̍ih-nō̤ seō Dṳ̂.",
+              "rom": "gô̤ng, Dṳ̂ nō̤ pah ciâ ba̍i guâ, guâ cuh ta̤̍h ca̤̍ ló̤ng-cô̤ng ē mo̍ih-nō̤ seo̍ Dṳ̂.",
               "han": "",
               "tokens": [
                 {
@@ -2841967,7 +2842019,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "cca"
+                  "rom": "ca̤̍"
                 },
                 {
                   "type": "word",
@@ -2841987,7 +2842039,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "seō"
+                  "rom": "seo̍"
                 },
                 {
                   "type": "word",
@@ -2842520,7 +2842572,7 @@
             {
               "type": "verse",
               "verse": 17,
-              "rom": "Cé̤ng ciâ Á̤-So kî-chiû dé̤ng-dō̤, gô̤ng, Dṳ̂ gai-dng hôi-cōi gâ-go̤̍l i̍ng teng-go̤h gṳ̄ng leō.",
+              "rom": "Cé̤ng ciâ Á̤-So kî-chiû dé̤ng-dō̤, gô̤ng, Dṳ̂ gai-dng hôi-cōi gâi-go̤̍; ing teng-go̤h gṳ̄ng leō.",
               "han": "",
               "tokens": [
                 {
@@ -2842571,12 +2842623,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gâ-go̤̍l"
+                  "rom": "gâi-go̤̍"
                 },
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "i̍ng"
+                  "rom": "ing"
                 },
                 {
                   "type": "word",
@@ -2851172,7 +2851224,7 @@
             {
               "type": "verse",
               "verse": 23,
-              "rom": "Ma̍h-ciu bū, cuh seo̍h sing deo sī a̍ng. Dṳ̂ dōi-sing ē gng no a̍ng kṳ̍, ca̤̍ o-a̍ng seo̍h-moi ū ciô̤ duā lē?",
+              "rom": "Ma̍h-ciu bū, cuh seo̍h sing deo sī a̍ng. Dṳ̂ dōi-sing ē gng nō̤ a̍ng kṳ̍, ca̤̍ o-a̍ng seo̍h-moi ū ciô̤ duā lē?",
               "han": "",
               "tokens": [
                 {
@@ -2851238,7 +2851290,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "no"
+                  "rom": "nō̤"
                 },
                 {
                   "type": "word",
@@ -2853781,7 +2853833,7 @@
             {
               "type": "verse",
               "verse": 13,
-              "rom": "Dṳ̂-go̤h-náng da̤u̍h di̍h cā-mói; ing-ūi îng ga̍u be̍h-mó̤ng, ca̤̍ mói kuā, ca̤̍ dō kua̍ⁿg, di̍h kṳ̍ ē náng sā̤.",
+              "rom": "Dṳ̂-go̤h-náng da̤u̍h di̍h cā-mói; ing-ūi îng ga̍u be̍h-mó̤ng, ca̤̍ mói kuā, ca̤̍ dō kuang, di̍h kṳ̍ ē náng sā̤.",
               "han": "",
               "tokens": [
                 {
@@ -2853852,7 +2853904,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "kua̍ⁿg"
+                  "rom": "kuang"
                 },
                 {
                   "type": "word",
@@ -2856936,7 +2856988,7 @@
             {
               "type": "verse",
               "verse": 15,
-              "rom": "Á̤-So mo i ē chiû, cehbang cuh te̤̍ kṳ̍; ca̤̍ sîng-ná̤u-náng cuh bā-kî, seō-hā̤u I.",
+              "rom": "Á̤-So mo i ē chiû, ce̍h-bāⁿ cuh te̤̍ kṳ̍; ca̤̍ sîng-ná̤u-náng cuh bā-kî, seō-hā̤u I.",
               "han": "",
               "tokens": [
                 {
@@ -2856967,7 +2857019,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "cehbang"
+                  "rom": "ce̍h-bāⁿ"
                 },
                 {
                   "type": "word",
@@ -2857019,13 +2857071,13 @@
             {
               "type": "verse",
               "verse": 16,
-              "rom": "Ha̍u ting beoh a̍ng, ū náng chio̤̍ cīng sā̤ keoh gûi pua̍h ē náng, lí gi̍ng Á̤-So; Á̤-So nō̤ ē̤ng uā de̤̍h gûi; léng do̤h-lia̍h heô ló̤ng-cô̤ng pua̍-bāⁿ ē náng.",
+              "rom": "Ga̍u ting beoh a̍ng, ū náng chio̤̍ cīng sā̤ keoh gûi pua̍h ē náng, lí gi̍ng Á̤-So; Á̤-So nō̤ ē̤ng uā de̤̍h gûi; léng do̤h-lia̍h heô ló̤ng-cô̤ng pua̍-bāⁿ ē náng.",
               "han": "",
               "tokens": [
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Ha̍u"
+                  "rom": "Ga̍u"
                 },
                 {
                   "type": "word",
@@ -2857270,7 +2857322,7 @@
             {
               "type": "verse",
               "verse": 18,
-              "rom": "Á̤-So gi̍ng cīng sā̤ náng úi I beông-sing, cuh ga̤̍u meóng-seng cá̤ dō̤ⁿ geo̍ hn̍g-bá̤ⁿ ngiō.",
+              "rom": "Á̤-So gi̍ng cīng sā̤ náng úi I beông-sing, cuh ga̤̍u meóng-seng cá̤ dō̤ⁿ geo̍ hn̍g-bá̤ⁿ ngiō̤.",
               "han": "",
               "tokens": [
                 {
@@ -2857351,7 +2857403,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ngiō"
+                  "rom": "ngiō̤"
                 }
               ]
             },
@@ -2858951,7 +2859003,7 @@
             {
               "type": "verse",
               "verse": 2,
-              "rom": "Ū ā náng gng bāⁿ ho̤ng-kiú, deô míng-chíng ē náng ciū Á̤-So, Á̤-So gi̍ng i-go̤h-náng ū se̍ng, cuh gah bāⁿ ho̤ng-kiú ē náng gô̤ng, Sâ̤u-ceô, ang0sing; dṳ̂ cōi sia̍ lâ̤u.",
+              "rom": "Ū ā náng gng bāⁿ ho̤ng-kiú, deô míng-chíng ē náng ciū Á̤-So, Á̤-So gi̍ng i-go̤h-náng ū se̍ng, cuh gah bāⁿ ho̤ng-kiú ē náng gô̤ng, Sâ̤u-ceô, ang-sing; dṳ̂ cōi sia̍ lâ̤u.",
               "han": "",
               "tokens": [
                 {
@@ -2859082,7 +2859134,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ang0sing"
+                  "rom": "ang-sing"
                 },
                 {
                   "type": "word",
@@ -2859363,7 +2859415,7 @@
             {
               "type": "verse",
               "verse": 6,
-              "rom": "Da de̍h-de̍h sâi dṳ̂ cai Cíng-seô deó sa̤̍-sā̤uⁿ ū gé̤ng-ba̍ⁿ sia̍-cōi, ciūgah bāⁿ ho̤ng-kiú ē náng gô̤ng, Bā-kî, ta̤̍h dṳ̂ ē po-ga̍i kṳ̍-cho̍.",
+              "rom": "Da de̍h-de̍h sâi dṳ̂ cai Cíng-Ceô deó sa̤̍-sā̤uⁿ ū gé̤ng-ba̍ⁿ sia̍-cōi, cuh gah bāⁿ ho̤ng-kiú ē náng gô̤ng, Bā-kî, ta̤̍h dṳ̂ ē po-ga̍i kṳ̍-cho̍.",
               "han": "",
               "tokens": [
                 {
@@ -2859394,7 +2859446,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Cíng-seô"
+                  "rom": "Cíng-Ceô"
                 },
                 {
                   "type": "word",
@@ -2859424,7 +2859476,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ciūgah"
+                  "rom": "cuh"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "gah"
                 },
                 {
                   "type": "word",
@@ -2859612,7 +2859669,7 @@
             {
               "type": "verse",
               "verse": 9,
-              "rom": "Á̤-So iú hṳ̂-hiô̤ kṳ̍, kua̍ⁿ-gi̍ng seo̍h gá̤ náng, miá Mâ-ta̍i, sē̤ so̍i-guang lē, gá̤h i gô̤ng, Lí do̍i guâ; i cuh bā-kî do̍i Á̤-So.",
+              "rom": "Á̤-So iú hṳ̂-hiô̤ kṳ̍, kua̍ⁿ-gi̍ng seo̍h gá̤ náng, miá Mâ-ta̍i, sē̤ so̍i-guang lē, gah i gô̤ng, Lí do̍i guâ; i cuh bā-kî do̍i Á̤-So.",
               "han": "",
               "tokens": [
                 {
@@ -2859683,7 +2859740,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gá̤h"
+                  "rom": "gah"
                 },
                 {
                   "type": "word",
@@ -2863275,7 +2863332,7 @@
             {
               "type": "verse",
               "verse": 8,
-              "rom": "Náng ū bāⁿ, cuh ta̤̍ i do̤h-lia̍h; ū bō̤-bang, cuh sâi i ching-geh; u náng sî, cuh hiu̍ i hói-seng; ū náng keoh gûi pua̍h, cuh ta̤̍ i de̤̍h gùi. Dṳ̂ ing beó so̍-u̍i so keoh náng.",
+              "rom": "Náng ū bāⁿ, cuh ta̤̍ i do̤h-lia̍h; ū bō̤-bang, cuh sâi i ching-geh; ū náng sî, cuh giu̍ i hói-seng; ū náng keoh gûi pua̍h, cuh ta̤̍ i de̤̍h gûi. Dṳ̂ ing beó so̍-u̍i siū ca̤̍ ṳng iā da̤u̍h ing beó so̍-u̍i si keoh náng.",
               "han": "",
               "tokens": [
                 {
@@ -2863346,7 +2863403,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "u"
+                  "rom": "ū"
                 },
                 {
                   "type": "word",
@@ -2863366,7 +2863423,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "hiu̍"
+                  "rom": "giu̍"
                 },
                 {
                   "type": "word",
@@ -2863426,7 +2863483,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gùi"
+                  "rom": "gûi"
                 },
                 {
                   "type": "word",
@@ -2863451,7 +2863508,47 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "so"
+                  "rom": "siū"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ca̤̍"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ṳng"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "iā"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "da̤u̍h"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ing"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "beó"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "so̍-u̍i"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "si"
                 },
                 {
                   "type": "word",
@@ -2863521,7 +2863618,7 @@
             {
               "type": "verse",
               "verse": 10,
-              "rom": "Giáⁿ dō n̄g-tang dua̍ do̤h-léng, n̄g-tang dua̍ n n̄g teo̍ i-ná̤u, n̄g-tang dua̍ á̤, n̄g-tang gio̤̍h tā̤uⁿ; ing ceo̍-gang deh gang-cíng sī ha̍h-gí.",
+              "rom": "Giáⁿ dō n̄g-tang dua̍ do̤h-léng, n̄g-tang dua̍ nn̄g teo̍ i-ná̤u, n̄g-tang dua̍ á̤, n̄g-tang gio̤̍h tā̤uⁿ; ing ceo̍-gang deh gang-cíng sī ha̍h-gí.",
               "han": "",
               "tokens": [
                 {
@@ -2863562,12 +2863659,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "n"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "n̄g"
+                  "rom": "nn̄g"
                 },
                 {
                   "type": "word",
@@ -2865779,7 +2865871,7 @@
             {
               "type": "verse",
               "verse": 31,
-              "rom": "Go̍-cheô n̄g-sâi giaⁿl dṳ̂ co̤̍ng ā̤ ceong-gu̍i hiô̤-sā̤ cia̍-giô̤ⁿ.",
+              "rom": "Go̍-cheô n̄g-sâi giaⁿ; dṳ̂ co̤̍ng ā̤ ceong-gu̍i hiô̤-sā̤ cia̍-giô̤ⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -2865795,7 +2865887,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "giaⁿl"
+                  "rom": "giaⁿ"
                 },
                 {
                   "type": "word",
@@ -2867010,7 +2867102,7 @@
             {
               "type": "verse",
               "verse": 2,
-              "rom": "Io̤h-hāng deó gang-lî, tiaⁿ-mói Gi-Do̤h sê̤ ceo̍ ē seō, cuh sâi n n̄g gá̤ meóng-seng lí,",
+              "rom": "Io̤h-hāng deó gang-lî, tiaⁿ-mói Gi-Do̤h sê̤ ceo̍ ē seō, cuh sâi nn̄g gá̤ meóng-seng lí,",
               "han": "",
               "tokens": [
                 {
@@ -2867071,12 +2867163,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "n"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "n̄g"
+                  "rom": "nn̄g"
                 },
                 {
                   "type": "word",
@@ -2869313,7 +2869400,7 @@
             {
               "type": "verse",
               "verse": 23,
-              "rom": "Gia-beh-nó̤ng ā! dṳ̂ beh-céng sā̤uⁿ ga̍u ting, î-hā̤u dih-dih dūi leo̍h dā̤-ge̤̍h; ing leo̍h dṳ̂ do̤-ng sê̤ ceo̍ duā cái-néng ē seō, seh-seô ū ceo̍ deó Sê̤-do̤-mâ, cuh ca̤̍ siáⁿ ga̍u da ho̤h diō.",
+              "rom": "Gia-beh-nó̤ng ā! dṳ̂ beh-céng sā̤uⁿ ga̍u ting, î-hā̤u dih-dih dūi leo̍h dā̤-ge̤̍h; ing leo̍h dṳ̂ do̤-ng sê̤ ceo̍ duā cái-néng ē seō, seh-seô ū ceo̍ deó Sê̤-do̤-mâ, cuh ca̤̍ siáⁿ ga̍u da ho̤h diō̤.",
               "han": "",
               "tokens": [
                 {
@@ -2869484,7 +2869571,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "diō"
+                  "rom": "diō̤"
                 }
               ]
             },
@@ -2873006,7 +2873093,7 @@
             {
               "type": "verse",
               "verse": 30,
-              "rom": "Háng n̄g gah Guâ cá̤ ē nángm cuh sī gah Guâ e̤ng-ga; n̄g gah Guâ cá̤ siū ē náng, cuh sī diāⁿ Guâ iō̤ kṳ̍.",
+              "rom": "Háng n̄g gah Guâ cá̤ ē náng, cuh sī gah Guâ e̤ng-ga; n̄g gah Guâ cá̤ siū ē náng, cuh sī diāⁿ Guâ iō̤ kṳ̍.",
               "han": "",
               "tokens": [
                 {
@@ -2873042,7 +2873129,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "nángm"
+                  "rom": "náng"
                 },
                 {
                   "type": "word",
@@ -2874369,7 +2874456,7 @@
             {
               "type": "verse",
               "verse": 41,
-              "rom": "Ní-ní-bí náng dng sîng-pua̍ng sí-cā̤, beoh bā kî diāⁿ-cōi cî sê̤oh dāi; ing Ní-ní-bí náng tiaⁿ Io̤h-ná dé̤ng-dō̤ cuh hôi-gâi; da deó ciâ ū ā̤ duā leo̍h Io̤h-ná ē náng.",
+              "rom": "Ní-ní-bí náng dng sîng-pua̍ng sí-cā̤, beoh bā kî diāⁿ-cōi cî seo̍h dāi; ing Ní-ní-bí náng tiaⁿ Io̤h-ná dé̤ng-dō̤ cuh hôi-gâi; da deó ciâ ū ā̤ duā leo̍h Io̤h-ná ē náng.",
               "han": "",
               "tokens": [
                 {
@@ -2874425,7 +2874512,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "sê̤oh"
+                  "rom": "seo̍h"
                 },
                 {
                   "type": "word",
@@ -2874793,7 +2874880,7 @@
             {
               "type": "verse",
               "verse": 44,
-              "rom": "cuh gô̤ng, Guâ hó̤-beoh-cṳ́ hói-táu kṳ̍ sê̤ cheoh ē cho̍; gi̍-céng gá̤8u, cuh kua̍ⁿ-gi̍ng ca̤̍ cho̍ kang-kang, sa̍u cīng ching-geh, siū cīng bā̤u-li̍.",
+              "rom": "cuh gô̤ng, Guâ hó̤-beoh-cṳ́ hói-táu kṳ̍ sê̤ cheoh ē cho̍; gi̍-céng ga̍u, cuh kua̍ⁿ-gi̍ng ca̤̍ cho̍ kang-kang, sa̍u cīng ching-geh, siū cīng bā̤u-li̍.",
               "han": "",
               "tokens": [
                 {
@@ -2874854,7 +2874941,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gá̤8u"
+                  "rom": "ga̍u"
                 },
                 {
                   "type": "word",
@@ -3008420,7 +3008507,7 @@
             {
               "type": "verse",
               "verse": 1,
-              "rom": "Ang-sih-di̍h gi̍-céng geo̍, Buah-dāi-la̍h ē Mâ-lī-a̍, gah Ngâ-go̤h ē ná̤u-lâ̤ Mâ-lī-a̍, léng Sah-ló̤-bî, bâ̤ ha̤uⁿ-lā̤u, a̍i-dí lídó Á̤-So ē sing-si.",
+              "rom": "Ang-sih-di̍h gi̍-céng geo̍, Buah-dāi-la̍h ē Mâ-lī-a̍, gah Ngâ-go̤h ē ná̤u-lâ̤ Mâ-lī-a̍, léng Sah-ló̤-bî, bâ̤ ha̤uⁿ-lā̤u, a̍i-dí lí dó Á̤-So ē sing-si.",
               "han": "",
               "tokens": [
                 {
@@ -3008506,7 +3008593,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "lídó"
+                  "rom": "lí"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "dó"
                 },
                 {
                   "type": "word",
@@ -3137226,7 +3137318,7 @@
             {
               "type": "verse",
               "verse": 4,
-              "rom": "Ní-go̤-dâ̤-bâ̤u gô̤ng, Náng gi̍-céng lāu-leō, seh-na ā̤ ca̍i saⁿ le? Meh sī ca̍i di̍h ná̤u-lâ̤ bah-dô-lî saⁿ cheoh lē lō̤?",
+              "rom": "Ní-go̤-dâ̤-bâ̤u gô̤ng, Náng gi̍-céng lāu-leō, seh-na ā̤ ca̍i saⁿ lē? Meh sī ca̍i di̍h ná̤u-lâ̤ bah-dô-lî saⁿ cheoh lē lō̤?",
               "han": "",
               "tokens": [
                 {
@@ -3137277,7 +3137369,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "le"
+                  "rom": "lē"
                 },
                 {
                   "type": "word",
@@ -3378993,7 +3379085,7 @@
             {
               "type": "verse",
               "verse": 21,
-              "rom": "Sa̤̍-gang náng gi̍-céng ciā i di̍-hā̤, n̄g-beh Siō̤ng-Da̤̍, Siō̤ng-Da̤̍cuh huaⁿ-hî ta̤̍h náng sê̤ kua̍ⁿ sī ngō̤ng ē dō̤-lî, giu̍ ló̤ng-cô̤ng se̍ng ē náng; ca̤̍ sī Siō̤ng-Da̤̍ ē di̍-hā̤.",
+              "rom": "Sa̤̍-gang náng gi̍-céng ciā i di̍-hā̤, n̄g-beh Siō̤ng-Da̤̍, Siō̤ng-Da̤̍ cuh huaⁿ-hî ta̤̍h náng sê̤ kua̍ⁿ sī ngō̤ng ē dō̤-lî, giu̍ ló̤ng-cô̤ng se̍ng ē náng; ca̤̍ sī Siō̤ng-Da̤̍ ē di̍-hā̤.",
               "han": "",
               "tokens": [
                 {
@@ -3379039,7 +3379131,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Siō̤ng-Da̤̍cuh"
+                  "rom": "Siō̤ng-Da̤̍"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "cuh"
                 },
                 {
                   "type": "word",
@@ -3380385,7 +3380482,7 @@
             {
               "type": "verse",
               "verse": 3,
-              "rom": "Guâ gah dṳ̂ seo̍h-dui, ū nôi-cio̤̍h, giaⁿu̍i, dā̤u-dā̤u-ce̍ng beó hē̤.",
+              "rom": "Guâ gah dṳ̂ seo̍h-dui, ū nôi-cio̤̍h, giaⁿ-u̍i, dā̤u-dā̤u-ce̍ng beó hē̤.",
               "han": "",
               "tokens": [
                 {
@@ -3380421,7 +3380518,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "giaⁿu̍i"
+                  "rom": "giaⁿ-u̍i"
                 },
                 {
                   "type": "word",

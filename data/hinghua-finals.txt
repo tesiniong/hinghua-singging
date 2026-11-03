@@ -1,13 +1,16 @@
 # 興化平話字所有合法的「韻母＋聲調」組合，取自 ~/projects/wiktionary-scripts/python-scripts/hinghwa2.py 的輸出
 # 一行一個（NFC）。乘上聲母（空、b p m d t n l g k ng h c ch s）就是全部合法音節，供 check_rom_syllables.py 與 OCR 解碼用。
+# aih／a̍ih（ma̍ih）不在 hinghwa2.py 的輸出裡，由使用者確認合法後補上（2026-11）。
 a
 ah
 ai
+aih
 ang
 au
 a̍
 a̍h
 a̍i
+a̍ih
 a̍ng
 a̍u
 a̍ⁿ
