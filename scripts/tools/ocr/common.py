@@ -497,6 +497,7 @@ def fill_line_gaps(boxes, im, med_h, gap_ratio=1.7, min_ink_ratio=0.004):
             ya, yb = rows[i]["y"], rows[i + 1]["y"]
             if yb - ya <= gap_ratio * pitch:
                 continue
+            n_exp = round((yb - ya) / pitch) - 1  # 依行距，缺口裡應有幾行
             # 缺口範圍：避開上下兩行自己的墨跡
             top, bottom = int(ya + 0.45 * pitch), int(yb - 0.75 * pitch)
             if bottom - top < 0.4 * pitch:
@@ -516,11 +517,13 @@ def fill_line_gaps(boxes, im, med_h, gap_ratio=1.7, min_ink_ratio=0.004):
                         start, blank = None, 0
             if start is not None:
                 runs.append((start, len(prof) - 1))
-            # 相鄰行之間常有下伸部與上方符號相接，投影不會斷：太高的段落依行距在墨量最少處切開
+            # 相鄰行之間常有下伸部與上方符號相接，投影不會斷：太高的段落依行距在墨量最少處切開。
+            # 段落比單行墨跡高不到 1.4 倍時通常是一行；但段落數少於行距推算的行數時，一定有兩行黏在一起
+            # （1167 缺口裡兩行讀成一行，切節後把亂碼塞進馬太 12:44）
             split = []
             for r0, r1 in runs:
                 n = max(1, round((r1 - r0) / pitch))
-                if n == 1 or r1 - r0 < 1.4 * ink_h:
+                if n == 1 or (r1 - r0 < 1.4 * ink_h and len(runs) >= n_exp):
                     split.append((r0, r1))
                     continue
                 cuts = [r0]
@@ -547,7 +550,8 @@ def page_lines(page, im=None):
     也常出現只含欄線的垃圾框。這裡把框限制在欄線的同一側、丟掉太窄的框，
     再把同欄同基線的框取聯集。回傳 (依欄與 y 排序的框列表, 欄線 x)。
     每個框：idx（原始行索引列表）、col、x0、x1、y0、y1、y（基線）、dropcap、header、footer、
-    synth（前次切割漏掉、由 fill_line_gaps 用墨跡投影補回的行）、shift（recenter_lines 往下移了幾 px）。
+    synth（前次切割漏掉、由 fill_line_gaps 用墨跡投影補回的行）、shift（recenter_lines 往下移了幾 px）、
+    straddle（跨在兩行之間的多餘框，見 flag_straddles）。
     """
     seg = json.load(open(SEG_JSON / f"{page}.json", encoding="utf-8"))["lines"]
     im = im or Image.open(PUBLIC / "images" / f"{page}.webp")
@@ -637,7 +641,28 @@ def page_lines(page, im=None):
             b["y1"] = max(b["y1"], b["y"] + below)
     if len(normal) >= 5:
         recenter_lines(merged, above, below)
+    flag_straddles(merged)
     return merged, rx
+
+
+def flag_straddles(boxes):
+    """前次切割偶有一個框跨在上下兩行之間、各框進半行（多半在章首放大字母旁）：讀出來是兩行各半的亂碼，
+    切節時還會被塞進經文（1216 的馬可 16:1 多出「Buah-na-ṳ̍h na-ṳ̄ng geo̍, ngang-」）。
+    同欄上下兩行彼此約一個行距、本框離兩邊都約半個行距，就標 straddle；辨識時輸出空字串、不進訓練。
+    不刪框：行數與行序不變（recognized/、Claude 標籤以行序為鍵）。
+    """
+    for b in boxes:
+        b["straddle"] = False
+    for col in (0, 1):
+        rows = [b for b in boxes if b["col"] == col and not (b["dropcap"] or b["header"] or b["footer"])]
+        if len(rows) < 6:
+            continue
+        gaps = sorted(rows[k + 1]["y"] - rows[k]["y"] for k in range(len(rows) - 1))
+        pitch = gaps[len(gaps) // 2]
+        for k in range(1, len(rows) - 1):
+            a, c = rows[k]["y"] - rows[k - 1]["y"], rows[k + 1]["y"] - rows[k]["y"]
+            if 0.3 * pitch <= min(a, c) and max(a, c) <= 0.7 * pitch and 0.8 * pitch <= a + c <= 1.25 * pitch:
+                rows[k]["straddle"] = True
 
 
 def recenter_lines(boxes, above, below):

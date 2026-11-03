@@ -57,7 +57,7 @@ def page_crops(page, pad=8):
     for i, b in enumerate(boxes):
         crop = tight_crop(im, b["x0"], b["y0"] - pad, b["x1"], b["y1"] + pad)
         meta = {"idx": b["idx"], "line_no": i + 1, "col": b["col"], "dropcap": bool(b["dropcap"]),
-                "header": bool(b["header"]), "footer": bool(b["footer"]),
+                "header": bool(b["header"]), "footer": bool(b["footer"]), "straddle": bool(b["straddle"]),
                 "box": [int(b["x0"]), int(b["y0"]), int(b["x1"]), int(b["y1"])]}
         if rec is not None:
             meta["kraken_text"] = rec[i]["text"]; meta["kraken_conf"] = rec[i].get("conf"); meta["kraken_conf_min"] = rec[i].get("conf_min")

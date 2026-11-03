@@ -10,6 +10,7 @@
   WORK/pagecrops/、labels/auto_labels_pages.json、labels/manual_pages.json
 再加 --from-recognized 則不跑 PaddleOCR，改拿 recognize.py 已產生的辨識結果來對齊
 （模型比 PaddleOCR 準，能對上更多行），輸出 labels/auto_labels_pages_recognized.json
+相鄰兩行之間有缺字而不收的行記在 labels/gap_events.json
 """
 
 import glob
@@ -19,10 +20,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (GAP, LINE_IMAGES, WORK, as_printed, base, clusters, lev, load_errata,  # noqa: E402
+from common import (GAP, LINE_IMAGES, SEG_JSON, WORK, as_printed, base, clusters, lev, load_errata,  # noqa: E402
                     load_page_map, load_rom_verses, nfc, page_text_for, semi_global, snap)
 
-MANUAL = Path("/home/siniong/projects/buc_ocr/data/manual_labels.json")
+MANUAL = SEG_JSON.parents[1] / "data" / "manual_labels.json"  # 前次專案的人工標註（buc_ocr/data/）
 MAX_NED = 0.3
 MIN_LEN = 8
 
@@ -38,17 +39,20 @@ def ocr_lines(paths):
     return out
 
 
-MAX_TAIL = 4  # 行尾補回的短詞最多幾個去符號字元（" ē"、" Î-"）
+MAX_GAP = 24  # 相鄰兩行標籤之間空出的字，超過這麼多個去符號字元就不是漏讀短詞（多半是整行沒有框），不處理
 
 
-def align_page(page, eng, text, imgs, ocr, cols=None):
+def align_page(page, eng, text, imgs, ocr, cols=None, events=None):
     """把每行的 OCR 輸出對齊到整頁文字，切出標籤。
 
-    cols 給每行所在的欄時，同欄相鄰兩行的標籤之間若只漏了一個短詞（OCR 常漏讀行尾的 ē、Î-），
-    把它補回前一行的行尾；否則標籤會跟著 OCR 一起漏，模型就學會「行尾的短詞不存在」。
+    cols 給每行所在的欄時，同欄相鄰兩行的標籤之間若空出一段（對齊用的 OCR 漏讀了行尾或行首的短詞），
+    這兩行都不收。以前一律補到前一行行尾，但漏的常是下一行的行首（0826 的 lē?、0017 的 i,）：
+    前一行的標籤多了圖上沒有的字、下一行少了圖上有的字。測試頁的標籤也是這樣產生的，所以連評估都會錯。
+    也試過用模型的 CTC 機率判斷歸屬，但模型在訓練頁上背了錯的標籤，對漏掉的字非常有把握地判「不存在」。
+    events 給 list 時，每一處缺口記一筆（page、兩行的圖名、缺字）。
     """
     cl, pb = clusters(text)
-    spans = []  # (img, s, t, lb, col)
+    spans = []  # (img, s, t, lb, col, 行序)
     for k, (img, pr) in enumerate(zip(imgs, ocr)):
         _, lb = clusters(pr)
         if len(lb) < MIN_LEN:
@@ -57,16 +61,21 @@ def align_page(page, eng, text, imgs, ocr, cols=None):
         if d / len(lb) > MAX_NED:
             continue
         s, t = snap(pb, s, t, lb)
-        spans.append([img, s, t, lb, cols[k] if cols else 0])
-    fixed = 0
+        spans.append([img, s, t, lb, cols[k] if cols else 0, k])
+    drop = set()
     for i in range(len(spans) - 1):
         a, b = spans[i], spans[i + 1]
         gap = pb[a[2]:b[1]]
-        if a[4] == b[4] and 0 < len(gap.strip()) <= MAX_TAIL and GAP not in gap and b[1] > a[2]:
-            a[2] = b[1]  # 中間漏掉的短詞歸前一行行尾
-            fixed += 1
+        # 只看真正相鄰的兩行：中間有行沒對上時，缺口是那一行的字
+        if a[4] != b[4] or b[5] != a[5] + 1 or b[1] <= a[2] or not gap.strip() or GAP in gap or len(gap.strip()) > MAX_GAP:
+            continue
+        drop |= {a[0], b[0]}
+        if events is not None:
+            events.append({"page": page, "a": Path(a[0]).stem, "b": Path(b[0]).stem, "gap": gap})
     labels = []
-    for img, s, t, lb, _ in spans:
+    for img, s, t, lb, _, _ in spans:
+        if img in drop:
+            continue
         span = pb[s:t]
         if GAP in span or (s > 0 and pb[s - 1] == GAP) or (t < len(pb) and pb[t] == GAP):
             continue  # 貼著缺文邊界的行，標籤可能不完整
@@ -76,8 +85,8 @@ def align_page(page, eng, text, imgs, ocr, cols=None):
             continue  # 長度差太多：行圖含有標籤外的文字，或切割有誤
         labels.append({"img": str(img), "page": page, "book": eng, "text": label,
                        "ocr": pr, "ned": round(lev(lbase, lb) / len(lb), 3)})
-    if fixed:
-        print(f"  {page}: 補回 {fixed} 個行尾短詞")
+    if drop:
+        print(f"  {page}: {len(drop)} 行與鄰行之間有缺字，不收")
     return labels
 
 
@@ -168,9 +177,11 @@ def make_page_crops(targets, pm, pages, filled, from_recognized=False):
     else:
         ocr = dict(zip(all_imgs, ocr_lines(all_imgs)))
         out_name = "auto_labels_pages.json"
-    auto = []
+    auto, events = [], []
     for p, eng, text in targets:
-        auto.extend(align_page(p, eng, text, by_page[p], [ocr.get(i, "") for i in by_page[p]], by_page_cols[p]))
+        auto.extend(align_page(p, eng, text, by_page[p], [ocr.get(i, "") for i in by_page[p]], by_page_cols[p], events))
+    json.dump(events, open(WORK / "labels" / "gap_events.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print(f"相鄰兩行之間有缺字：{len(events)} 處，{2 * len(events)} 行以內不收（labels/gap_events.json）")
     json.dump(auto, open(WORK / "labels" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump(manual_pages, open(WORK / "labels" / "manual_pages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"auto labels (page crops): {len(auto)}")

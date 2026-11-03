@@ -95,11 +95,14 @@ def recognize_page(net, page, pad=8, rec=None, expected=None):
     out = []
     context = {}  # 同一頁逐行共用：上一個節號，讓接續的節號加分（行框已依閱讀順序排好）
     for b in boxes:
-        crop = tight_crop(im, b["x0"], b["y0"] - pad, b["x1"], b["y1"] + pad)
-        res = rec(crop, f"{page}:{b['idx']}", expected=None if b["header"] or b["footer"] else expected, context=context)
+        if b["straddle"]:  # 跨在兩行之間的多餘框（common.flag_straddles）：讀出來是兩行各半的亂碼
+            res = ("", 0.0, 0.0)
+        else:
+            crop = tight_crop(im, b["x0"], b["y0"] - pad, b["x1"], b["y1"] + pad)
+            res = rec(crop, f"{page}:{b['idx']}", expected=None if b["header"] or b["footer"] else expected, context=context)
         text, conf, conf_min = res[:3]
         entry = {"idx": b["idx"], "col": b["col"], "y": round(b["y"]), "x0": b["x0"], "x1": b["x1"],
-                 "dropcap": b["dropcap"], "header": b["header"], "footer": b["footer"],
+                 "dropcap": b["dropcap"], "header": b["header"], "footer": b["footer"], "straddle": b["straddle"],
                  "text": text, "conf": conf, "conf_min": conf_min}
         if len(res) > 3 and res[3]:
             entry["nums"] = res[3]
