@@ -20,8 +20,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (GAP, LINE_IMAGES, SEG_JSON, WORK, as_printed, base, clusters, lev, load_errata,  # noqa: E402
-                    load_page_map, load_rom_verses, nfc, page_text_for, semi_global, snap)
+from common import (GAP, LINE_IMAGES, SEG_JSON, WORK, as_printed, base, capital_tone_printed, clusters, lev,  # noqa: E402
+                    load_errata, load_page_map, load_rom_verses, nfc, nfd, page_text_for, semi_global, snap)
 
 MANUAL = SEG_JSON.parents[1] / "data" / "manual_labels.json"  # 前次專案的人工標註（buc_ocr/data/）
 MAX_NED = 0.3
@@ -39,6 +39,21 @@ def ocr_lines(paths):
     return out
 
 
+CAP_SYL = re.compile("[AEOU]\u0324?[\u0301\u0302\u0304\u030d][aeiou][a-z\u0300-\u036fⁿ]*")
+
+
+def printed_capitals(label, ocr):
+    """正本照規範寫大寫母音上的調符（A̍i），原書有時印在後面的小寫母音上（Ai̍），而且不固定。
+    對齊用的 OCR 在這行讀到的正是後者、且沒有讀到前者時，標籤照印（模型是用規範寫法訓練的，
+    它還讀成印在 i 上，多半圖上真的這樣印）。"""
+    o = nfc(ocr)
+    for syl in {nfc(m) for m in CAP_SYL.findall(nfd(label))}:
+        p = capital_tone_printed(syl)
+        if p and p in o and syl not in o:
+            label = label.replace(syl, p)
+    return label
+
+
 MAX_GAP = 24  # 相鄰兩行標籤之間空出的字，超過這麼多個去符號字元就不是漏讀短詞（多半是整行沒有框），不處理
 
 
@@ -52,7 +67,7 @@ def align_page(page, eng, text, imgs, ocr, cols=None, events=None):
     events 給 list 時，每一處缺口記一筆（page、兩行的圖名、缺字）。
     """
     cl, pb = clusters(text)
-    spans = []  # (img, s, t, lb, col, 行序)
+    spans = []  # (img, s, t, lb, col, 行序, OCR 文字)
     for k, (img, pr) in enumerate(zip(imgs, ocr)):
         _, lb = clusters(pr)
         if len(lb) < MIN_LEN:
@@ -61,7 +76,7 @@ def align_page(page, eng, text, imgs, ocr, cols=None, events=None):
         if d / len(lb) > MAX_NED:
             continue
         s, t = snap(pb, s, t, lb)
-        spans.append([img, s, t, lb, cols[k] if cols else 0, k])
+        spans.append([img, s, t, lb, cols[k] if cols else 0, k, pr])
     drop = set()
     for i in range(len(spans) - 1):
         a, b = spans[i], spans[i + 1]
@@ -73,13 +88,13 @@ def align_page(page, eng, text, imgs, ocr, cols=None, events=None):
         if events is not None:
             events.append({"page": page, "a": Path(a[0]).stem, "b": Path(b[0]).stem, "gap": gap})
     labels = []
-    for img, s, t, lb, _, _ in spans:
+    for img, s, t, lb, _, _, pr in spans:
         if img in drop:
             continue
         span = pb[s:t]
         if GAP in span or (s > 0 and pb[s - 1] == GAP) or (t < len(pb) and pb[t] == GAP):
             continue  # 貼著缺文邊界的行，標籤可能不完整
-        label = nfc("".join(cl[s:t])).strip()
+        label = printed_capitals(nfc("".join(cl[s:t])).strip(), pr)
         lbase = base(label)
         if abs(len(lbase) - len(lb)) > max(3, 0.25 * len(lb)):
             continue  # 長度差太多：行圖含有標籤外的文字，或切割有誤

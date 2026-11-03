@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (BOOKS, DATA, DRAFT_FILE, WORK, base, clusters, load_draft, load_errata, load_page_map,  # noqa: E402
+from common import (BOOKS, DATA, DRAFT_FILE, WORK, base, capital_tone_normal, clusters, load_draft, load_errata, load_page_map,  # noqa: E402
                     load_rom_verses, nfc, nfd, prev_verse, save_draft, verses_on_page)
 
 NOISE_RE = re.compile(r"^[\d\s:.;,'\"()\-]*$")  # 只有數字與標點：頁眉章節號、頁碼
@@ -443,12 +443,20 @@ def _only_adds_capital_tones(word, cand):
     return True
 
 
+_VALID = None
+
+
 def normalize_capitals(text, lex, errata=()):
     """把 OCR 讀到的印刷寫法改成規範寫法，回傳 (文字, [改動說明])。
 
     1. 勘誤表裡 `*` 的條目：原書印法 → 規範寫法。
-    2. 含大寫字母的詞：正本從未這樣寫、且正本裡剛好有一種寫法只差在大寫音節多了調符時，換成那個寫法。
+    2. 大寫母音開頭的雙母音，調符印在後面小寫母音上的（Ai̍、Aū）：不合法、移回大寫字母後合法，就移回（A̍i、Āu）。
+    3. 含大寫字母的詞：正本從未這樣寫、且正本裡剛好有一種寫法只差在大寫音節多了調符時，換成那個寫法。
     """
+    from decode import valid_syllables
+    global _VALID
+    if _VALID is None:
+        _VALID = valid_syllables()
     changes = []
     for eng, key, printed, normal in errata:
         if eng == "*" and key is None and printed in text:
@@ -460,6 +468,13 @@ def normalize_capitals(text, lex, errata=()):
         head, core, tail = m.groups()
         core = nfc(core)
         if core and any(ch.isupper() for ch in core):
+            sy = core.split("-")
+            for k, syl in enumerate(sy):
+                v = capital_tone_normal(syl)
+                if v and nfd(syl.lower()) not in _VALID and nfd(v.lower()) in _VALID:
+                    changes.append(f"{syl}→{v}")
+                    sy[k] = v
+            core = "-".join(sy)
             forms = lex.get(strip_tones(core))
             if forms:  # 正本裡偶見一兩次的寫法（Á̤-So 265 次、A̤-So 1 次）視為漏打，不算「正本也這樣寫」
                 total = sum(forms.values())

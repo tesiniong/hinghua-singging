@@ -62,6 +62,30 @@ def base(text):
     return clusters(text)[1]
 
 
+_CAP_MOVED = re.compile("([AEOU])(̤?)([aeiou])(̤?)([́̂̄̍])(.*)$", re.S)
+_CAP_NORMAL = re.compile("([AEOU])(̤?)([́̂̄̍])([aeiou])(.*)$", re.S)
+
+
+def capital_tone_normal(syl):
+    """原書在大寫母音開頭的雙母音上，調符有時印在後面的小寫母音上（Ai̍、Aū、A̤ú；A̍i 約四分之一這樣印，
+    不是固定規則）。回傳把調符移回大寫字母的寫法（A̍i、Āu、Á̤u），不是這種形狀回傳 None。
+    呼叫端要自己確認原寫法不合法、移回後合法（Uá 本來就合法，不能改成 Úa）。"""
+    m = _CAP_MOVED.match(nfd(syl))
+    if not m:
+        return None
+    cap, below, vowel, below2, tone, rest = m.groups()
+    return nfc(cap + below + tone + vowel + below2 + rest)
+
+
+def capital_tone_printed(syl):
+    """capital_tone_normal 的反向：A̍i → Ai̍。"""
+    m = _CAP_NORMAL.match(nfd(syl))
+    if not m:
+        return None
+    cap, below, tone, vowel, rest = m.groups()
+    return nfc(cap + below + vowel + tone + rest)
+
+
 def lev(a, b):
     """一般 Levenshtein 距離（短字串用）。"""
     if not a:
