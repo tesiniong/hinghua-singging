@@ -81907,7 +81907,7 @@
             {
               "type": "verse",
               "verse": 22,
-              "rom": "Gi-seh, Ha̍h-sô̤, Bih-da̍h, Ih-la̍h, Bî-tô-lī. Cî bā̤ gá̤ náng deo sī Bi̍h-gia iú A̍-beh-la̍h-hâng ā-dī Ná-ho̤̍h hiô̤ sê̤ saⁿ ē; Bî-tó-lī saⁿ ā sîng-ná̤u-giô̤ⁿ Lī-beh-ga.",
+              "rom": "Gi-seh, Ha̍h-sô̤, Bih-da̍h, Ih-la̍h, Bî-tô-lī.",
               "han": "基薛、哈瑣、必達、益拉、彼土利。”只八個儂都是密迦由亞伯拉罕阿弟拿鶴遐所生其。彼土列生嬸娘囝利百加。",
               "tokens": [
                 {
@@ -81969,136 +81969,12 @@
                   "type": "punct",
                   "han": "”",
                   "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "只",
-                  "rom": "Cî",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "八",
-                  "rom": "bā̤",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "個",
-                  "rom": "gá̤",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "儂",
-                  "rom": "náng",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "都",
-                  "rom": "deo",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "是",
-                  "rom": "sī",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "密迦",
-                  "rom": "Bi̍h-gia",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "由",
-                  "rom": "iú",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "亞伯拉罕",
-                  "rom": "A̍-beh-la̍h-hâng",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "阿弟",
-                  "rom": "ā-dī",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "拿鶴",
-                  "rom": "Ná-ho̤̍h",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "遐",
-                  "rom": "hiô̤",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "所",
-                  "rom": "sê̤",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "生",
-                  "rom": "saⁿ",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "其",
-                  "rom": "ē",
-                  "form": "single"
-                },
-                {
-                  "type": "punct",
-                  "han": "。",
-                  "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "彼土列",
-                  "rom": "Bî-tó-lī",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "生",
-                  "rom": "saⁿ",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "嬸",
-                  "rom": "ā",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "娘囝利",
-                  "rom": "sîng-ná̤u-giô̤ⁿ",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "百加",
-                  "rom": "Lī-beh-ga",
-                  "form": "phrase"
                 }
               ],
               "rom_draft": [
                 "下一節節號未辨識出，依長度線索切分",
-                "文中出現非預期數字 23"
+                "文中出現非預期數字 23",
+                "依文意切開：原本含 23 節經文（Claude 未對圖）"
               ]
             },
             {
@@ -82208,9 +82084,7 @@
                   "rom": "Lī-beh-ga"
                 }
               ],
-              "rom_draft": [
-                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
-              ]
+              "rom_draft": []
             },
             {
               "type": "verse",
@@ -82308,7 +82182,7 @@
             }
           ],
           "draft_verses": 24,
-          "draft_flagged": 3
+          "draft_flagged": 2
         },
         {
           "chapter": 23,
@@ -143674,7 +143548,7 @@
             {
               "type": "verse",
               "verse": 31,
-              "rom": "Ngâ-go̤h geo̍ Bī-nó-i-leh sí-cā̤, di̍h-táu no̤̍ cheoh, ko̤-dô siū sio̤ng, ko-ko̤-giáⁿ. Ing ca̤̍ náng pā Ngâ-go̤h ē ko̤-dô, sio̤ng i ē duā-gṳng, go̍-cheô Î-seh-le̍h náng beó sia̍h ko̤-dô ē duā gṳng, ga̍u ging-nua̍-di̍h.",
+              "rom": "Ngâ-go̤h geo̍ Bī-nó-i-leh sí-cā̤, di̍h-táu no̤̍ cheoh, ko̤-dô siū sio̤ng, ko-ko̤-giáⁿ.",
               "han": "雅各過毘努伊勒時節，日頭喏出，骹肚受傷，枯々行。因這儂拍雅各其骹肚，傷伊其大筋，故此以色列儂無食骹肚其大筋，遘今旦日。",
               "tokens": [
                 {
@@ -143762,170 +143636,89 @@
                   "type": "punct",
                   "han": "。",
                   "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "因",
-                  "rom": "Ing",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "這",
-                  "rom": "ca̤̍",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "儂",
-                  "rom": "náng",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "拍",
-                  "rom": "pā",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "雅各",
-                  "rom": "Ngâ-go̤h",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "其",
-                  "rom": "ē",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "骹肚",
-                  "rom": "ko̤-dô",
-                  "form": "phrase"
-                },
-                {
-                  "type": "punct",
-                  "han": "，",
-                  "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "傷",
-                  "rom": "sio̤ng",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "伊",
-                  "rom": "i",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "其",
-                  "rom": "ē",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "大筋",
-                  "rom": "duā-gṳng",
-                  "form": "phrase"
-                },
-                {
-                  "type": "punct",
-                  "han": "，",
-                  "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "故此",
-                  "rom": "go̍-cheô",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "以色列",
-                  "rom": "Î-seh-le̍h",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "儂",
-                  "rom": "náng",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "無",
-                  "rom": "beó",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "食",
-                  "rom": "sia̍h",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "骹肚",
-                  "rom": "ko̤-dô",
-                  "form": "phrase"
-                },
-                {
-                  "type": "word",
-                  "han": "其",
-                  "rom": "ē",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "大",
-                  "rom": "duā",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "筋",
-                  "rom": "gṳng",
-                  "form": "single"
-                },
-                {
-                  "type": "punct",
-                  "han": "，",
-                  "rom": ""
-                },
-                {
-                  "type": "word",
-                  "han": "遘",
-                  "rom": "ga̍u",
-                  "form": "single"
-                },
-                {
-                  "type": "word",
-                  "han": "今旦日",
-                  "rom": "ging-nua̍-di̍h",
-                  "form": "phrase"
-                },
-                {
-                  "type": "punct",
-                  "han": "。",
-                  "rom": ""
                 }
               ],
               "rom_draft": [
-                "下一節節號未辨識出，依長度線索切分"
+                "下一節節號未辨識出，依長度線索切分",
+                "依文意切開：原本含 32 節經文（Claude 未對圖）"
               ]
             },
             {
               "type": "verse",
               "verse": 32,
-              "rom": "beó sia̍h ko̤-dô ē duā13 Ngâ-gṳng, ga̍u ging-nua̍-di̍h. cai ciô̤-",
+              "rom": "Ing ca̤̍ náng pā Ngâ-go̤h ē ko̤-dô, sio̤ng i ē duā-gṳng, go̍-cheô Î-seh-le̍h náng beó sia̍h ko̤-dô ē duā gṳng, ga̍u ging-nua̍-di̍h.",
               "han": "",
               "tokens": [
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "Ing"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ca̤̍"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "náng"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "pā"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "Ngâ-go̤h"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ē"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ko̤-dô"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "sio̤ng"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "i"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ē"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "duā-gṳng"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "go̍-cheô"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "Î-seh-le̍h"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "náng"
+                },
                 {
                   "type": "word",
                   "han": "",
@@ -143949,12 +143742,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "duā13"
+                  "rom": "duā"
                 },
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Ngâ-gṳng"
+                  "rom": "gṳng"
                 },
                 {
                   "type": "word",
@@ -143965,22 +143758,11 @@
                   "type": "word",
                   "han": "",
                   "rom": "ging-nua̍-di̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "cai"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ciô̤-"
                 }
               ],
               "rom_draft": [
-                "含詞表外音節：duā13",
                 "節號未辨識出，依長度線索切分，請核對切節位置",
-                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
+                "依文意從 31 節切出（Claude 未對圖）"
               ]
             }
           ],
@@ -2892149,7 +2891931,7 @@
             {
               "type": "verse",
               "verse": 3,
-              "rom": "cuh gô̤ng, Guâ si̍h-cāi gah dṳ̂ gô̤ng, Dṳ̂ cio̤̍h-seô beó gê̤-bi̍ng, beó siáⁿ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ, cuh beó-dang-dng di̍h kṳ̍ teng-go̤h. Go̍-cheô háng ga̍i kiang- hṳ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ ē náng, i deó teng-go̤h cuh sī dā̤ ih duā.",
+              "rom": "cuh gô̤ng, Guâ si̍h-cāi gah dṳ̂ gô̤ng, Dṳ̂ cio̤̍h-seô beó gê̤-bi̍ng, beó siáⁿ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ, cuh beó-dang-dng di̍h kṳ̍ teng-go̤h.",
               "han": "",
               "tokens": [
                 {
@@ -2892256,7 +2892038,20 @@
                   "type": "word",
                   "han": "",
                   "rom": "teng-go̤h"
-                },
+                }
+              ],
+              "rom_draft": [
+                "文中出現非預期數字 4",
+                "音節數與和合本推估差 +24",
+                "依文意切開：原本含 4 節經文（Claude 未對圖）"
+              ]
+            },
+            {
+              "type": "verse",
+              "verse": 4,
+              "rom": "Go̍-cheô háng ga̍i kiang- hṳ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ ē náng, i deó teng-go̤h cuh sī dā̤ ih duā.",
+              "han": "",
+              "tokens": [
                 {
                   "type": "word",
                   "han": "",
@@ -2892349,31 +2892144,9 @@
                 }
               ],
               "rom_draft": [
-                "文中出現非預期數字 4",
-                "音節數與和合本推估差 +24"
-              ]
-            },
-            {
-              "type": "verse",
-              "verse": 4,
-              "rom": "ciah-dāi Guâ.",
-              "han": "",
-              "tokens": [
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ciah-dāi"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Guâ"
-                }
-              ],
-              "rom_draft": [
                 "下一節節號未辨識出，可能含下一節經文",
                 "節號讀作 3，依序推定為 4",
-                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
+                "依文意從 3 節切出（Claude 未對圖）"
               ]
             },
             {
@@ -3159895,7 +3159668,7 @@
             {
               "type": "verse",
               "verse": 46,
-              "rom": "Cha-gio̍h i̍ng gô̤ng, Cé̤ng-lái bōi ū náng gô̤ng-Hah-lī-se̤̍ náng gô̤ng, Dṳ̂ go̤h-náng iā keoh I iû-he̍h kṳ̍ lē?",
+              "rom": "Cha-gio̍h i̍ng gô̤ng, Cé̤ng-lái bōi ū náng gô̤ng-nā, chā̤uⁿ ca̤̍ náng seo̍h-ā̤uⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -3159936,7 +3159709,45 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "gô̤ng-Hah-lī-se̤̍"
+                  "rom": "gô̤ng-nā"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "chā̤uⁿ"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "ca̤̍"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "náng"
+                },
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "seo̍h-ā̤uⁿ"
+                }
+              ],
+              "rom_draft": [
+                "下一節節號未辨識出，可能含下一節經文",
+                "含詞表外音節：gio̍h",
+                "1272 頁漏一個行框，依圖補「nā, chā̤uⁿ ca̤̍ náng seo̍h-ā̤uⁿ.」"
+              ]
+            },
+            {
+              "type": "verse",
+              "verse": 47,
+              "rom": "Hah-lī-se̤̍ náng gô̤ng, Dṳ̂ go̤h-náng iā keoh I iû-he̍h kṳ̍ lē?",
+              "han": "",
+              "tokens": [
+                {
+                  "type": "word",
+                  "han": "",
+                  "rom": "Hah-lī-se̤̍"
                 },
                 {
                   "type": "word",
@@ -3159991,70 +3159802,7 @@
               ],
               "rom_draft": [
                 "下一節節號未辨識出，可能含下一節經文",
-                "含詞表外音節：gio̍h"
-              ]
-            },
-            {
-              "type": "verse",
-              "verse": 47,
-              "rom": "Guaⁿ-hû gah Hah-lī-se̤̍ náng do̤-ng ū náng se̍ng I lō?",
-              "han": "",
-              "tokens": [
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Guaⁿ-hû"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "gah"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Hah-lī-se̤̍"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "náng"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "do̤-ng"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ū"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "náng"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "se̍ng"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "I"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "lō"
-                }
-              ],
-              "rom_draft": [
-                "下一節節號未辨識出，可能含下一節經文",
-                "節號讀作 26，依序推定為 47",
-                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
+                "依圖從 46 節切出（47 節號在漏框那一行）"
               ]
             },
             {

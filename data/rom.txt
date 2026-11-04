@@ -619,7 +619,7 @@ Nō̤ tái La̍h-be̍h, dih-dih siū hua̍h chih-se̍h-chih bōi.
 19 A̍-beh-la̍h-hâng hói-táu, ga̍u i nó-cái ē ūi-chṳ̍, gah i cá̤ kî-sing ga̍u Be̍h-sī-ba. A̍-beh-la̍h-hâng cuh do̍ Be̍h-sī-ba.
 20 Ca̤̍ seō î-hā̤u, ū náng gah A̍-beh-la̍h-hâng gô̤ng, Bi̍h-gia iú dṳ̂-dī Ná-ho̤̍h hiô̤ saⁿ giô̤ⁿ:
 21 duā-giô̤ⁿ O-seo, i-dī Bo̍-seo, gah A̍-láng ē ló̤-bō̤ Gi-bâ̤u-lī.
-22 Gi-seh, Ha̍h-sô̤, Bih-da̍h, Ih-la̍h, Bî-tô-lī. Cî bā̤ gá̤ náng deo sī Bi̍h-gia iú A̍-beh-la̍h-hâng ā-dī Ná-ho̤̍h hiô̤ sê̤ saⁿ ē; Bî-tó-lī saⁿ ā sîng-ná̤u-giô̤ⁿ Lī-beh-ga.
+22 Gi-seh, Ha̍h-sô̤, Bih-da̍h, Ih-la̍h, Bî-tô-lī.
 23 Cî bā̤ gá̤ náng deo sī Bi̍h-gia iú A̍-beh-la̍h-hâng ā-dī Ná-ho̤̍h hiô̤ sê̤ saⁿ ē; Bî-tó-lī saⁿ ā sîng-ná̤u-giô̤ⁿ Lī-beh-ga.
 24 Ná-ho̤̍h ē ā-lî miá Liú-mâ, saⁿ Dá̤-hah, Gia-háng, Taⁿ-la̍h Mâ-gia.
 ## 23
@@ -1019,8 +1019,8 @@ Nō̤ tái La̍h-be̍h, dih-dih siū hua̍h chih-se̍h-chih bōi.
 28 I gô̤ng, Da î-hā̤u, dṳ̂ miá beó ca̍i ga̤̍u Ngâ-go̤h, nō̤ miá ga̤̍u Î-seh-le̍h ing dṳ̂ gah Siō̤ng-Da̤̍ léng náng da̍u-li̍h, deo ā̤ deh-si̍ng.
 29 Ngâ-go̤h ka̍ng i gô̤ng, Chiâⁿ ta̤̍h dṳ̂ ē miá gah guâ gô̤ng? I̍ng gô̤ng, Seh-na ka̍ng guâ ē miá lē? Cuh deó hiô̤ ta̤̍ Ngâ-go̤h ce̤h-ho̤h.
 30 Ngâ-go̤h ching ca̤̍ dā̤-ho̤ng ē miá ga̤̍u Bī-nó-i-leh, (Sī-nó-i-leh huang-i̍h cuh sī gi̍ng-mi̍ng Siō̤ng-Da̤̍ ē i̍-gī,) gô̤ng, Sui-céng gah Siō̤ng-Da̤̍ gi̍ng mi̍ng, guâ ē ua̍h-miā ho̤h diō̤.
-31 Ngâ-go̤h geo̍ Bī-nó-i-leh sí-cā̤, di̍h-táu no̤̍ cheoh, ko̤-dô siū sio̤ng, ko-ko̤-giáⁿ. Ing ca̤̍ náng pā Ngâ-go̤h ē ko̤-dô, sio̤ng i ē duā-gṳng, go̍-cheô Î-seh-le̍h náng beó sia̍h ko̤-dô ē duā gṳng, ga̍u ging-nua̍-di̍h.
-32 beó sia̍h ko̤-dô ē duā13 Ngâ-gṳng, ga̍u ging-nua̍-di̍h. cai ciô̤-
+31 Ngâ-go̤h geo̍ Bī-nó-i-leh sí-cā̤, di̍h-táu no̤̍ cheoh, ko̤-dô siū sio̤ng, ko-ko̤-giáⁿ.
+32 Ing ca̤̍ náng pā Ngâ-go̤h ē ko̤-dô, sio̤ng i ē duā-gṳng, go̍-cheô Î-seh-le̍h náng beó sia̍h ko̤-dô ē duā gṳng, ga̍u ging-nua̍-di̍h.
 ## 33
 1 NGâ-go̤h gio̤̍h-kî ma̍h-ciu, gi̍ng Î-sô̤ dua̍ si̍-bā náng lí, cuh kṳ-kêng ciô̤-sā̤ giô̤ⁿ, sâi Lī-a̍, La̍h-i geh gah nn̄g gá̤ a-táu chio̤̍ i,
 2 ta̤̍h nn̄g gá̤ a-táu léng i ē giô̤ⁿ ba̍ng leo̍h táu-sá̤ⁿ, Lī-a̍ léng i ē giô̤ⁿ deó do̤-ng, La̍h-geh gah Io̤h-seh deó bo̍i-āu.
@@ -24794,8 +24794,8 @@ Nō̤ tái La̍h-be̍h, dih-dih siū hua̍h chih-se̍h-chih bōi.
 ## 18
 1 Dng hṳ̂ seo̍h sí, meóng-seng lí ka̍ng Á̤-So gô̤ng, Deó teng-go̤h, hn̍g-náng sī dā̤ ih duā?
 2 Á̤-So ga̤̍u seo̍h gá̤ da̍i-giô̤ⁿ, kiō̤ deó do̤-ng,
-3 cuh gô̤ng, Guâ si̍h-cāi gah dṳ̂ gô̤ng, Dṳ̂ cio̤̍h-seô beó gê̤-bi̍ng, beó siáⁿ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ, cuh beó-dang-dng di̍h kṳ̍ teng-go̤h. Go̍-cheô háng ga̍i kiang- hṳ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ ē náng, i deó teng-go̤h cuh sī dā̤ ih duā.
-4 ciah-dāi Guâ.
+3 cuh gô̤ng, Guâ si̍h-cāi gah dṳ̂ gô̤ng, Dṳ̂ cio̤̍h-seô beó gê̤-bi̍ng, beó siáⁿ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ, cuh beó-dang-dng di̍h kṳ̍ teng-go̤h.
+4 Go̍-cheô háng ga̍i kiang- hṳ chā̤uⁿ ca̤̍ da̍i-giô̤ⁿ ē náng, i deó teng-go̤h cuh sī dā̤ ih duā.
 5 Háng náng ing Guâ miá-cī, ciah-dāi ca̤̍ da̍i-giô̤ⁿ seo̍h gá̤, cuh sī ciah-dāi Guâ.
 6 Háng hāi ca̤̍ se̍ng Guâ ē da̍i-giô̤ⁿ seo̍h gá̤ la̍u leo̍h cōi, néng-kô̤ ta̤̍h duā beō-deông gua̍ ca̤̍ náng dāu-lṳ, tia̍ng leo̍h ching-hâi lē.
 7 Ca̤̍ sa̤̍-gang ū cai-hō̤! ing ū hāi náng hāng cōi ē seō; hāi náng hāng cōi, ca̤̍ seō dih-dih ū; nō̤ hāi náng hāng cōi, ca̤̍ náng ū cai-hō̤ ā!
@@ -27499,8 +27499,8 @@ Nō̤ tái La̍h-be̍h, dih-dih siū hua̍h chih-se̍h-chih bōi.
 43 Ing-cheô ce̍ng-náng gî-leōng. heong-heong beoh-ih.
 44 Iā ū náng a̍i dia̍h Á̤-So; nō̤ beó náng
 45 Cha-gio̍h hói-táu gi̍ng ce̍ng ca̤̍-si-diô̤ng gah Hah-lī-se̤̍ náng; n̄g tua I lí lē?
-46 Cha-gio̍h i̍ng gô̤ng, Cé̤ng-lái bōi ū náng gô̤ng-Hah-lī-se̤̍ náng gô̤ng, Dṳ̂ go̤h-náng iā keoh I iû-he̍h kṳ̍ lē?
-47 Guaⁿ-hû gah Hah-lī-se̤̍ náng do̤-ng ū náng se̍ng I lō?
+46 Cha-gio̍h i̍ng gô̤ng, Cé̤ng-lái bōi ū náng gô̤ng-nā, chā̤uⁿ ca̤̍ náng seo̍h-ā̤uⁿ.
+47 Hah-lī-se̤̍ náng gô̤ng, Dṳ̂ go̤h-náng iā keoh I iû-he̍h kṳ̍ lē?
 48 Guaⁿ-hû gah Hah-lī-se̤̍ náng do̤-ng ū náng se̍ng I lō?
 49 Nō ca̤̍ bā-sa̍ⁿ lē.
 50 Gí-deng ū ā Ní-go̤-dâ-bâu. beh-céng má-láu lí Á̤-So hiô̤, cuh gah Hah-lī-se̤̍ náng gô̤ng,
