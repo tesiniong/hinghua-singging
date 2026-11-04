@@ -63506,7 +63506,7 @@
               "type": "verse",
               "verse": 27,
               "rom": "A̍-beh-la̍h-hâng gô̤ng, Guâ sui-céng chā̤uⁿ hôi-hu, o̤ng-nó̤ng, ū gô̤ⁿ du̍i Á̤-Hó̤-Hua gô̤ng,",
-              "han": "亞伯拉罕講：“我雖然像灰烌塕塵，有敢對耶和華講。設使五十個好其儂少五個，乜因少五個，即滅只蜀城咯？”伊應講：“設使城當央我遇着有四十五個，即亦毋滅這城。”",
+              "han": "亞伯拉罕講：“我雖然像灰烌塕塵，有敢對耶和華講。",
               "tokens": [
                 {
                   "type": "word",
@@ -63602,193 +63602,254 @@
                 }
               ],
               "rom_draft": [
-                "音節數與漢字版差 -44"
+                "下一節節號未辨識出，依長度線索切分"
               ]
             },
             {
               "type": "verse",
               "verse": 28,
-              "rom": "So̤̍h-seô ngō-se̍h gá̤ heô ē náng câ̤u ngō gá̤, meh ing câ̤u ngō gá̤, cuh be̍h ca̤̍ seo̍h siáⁿ lō̤? Ing gô̤ng, Seh-seô siáⁿ do̤-ng, gṳ̄-da̤u̍h si̍-se̍h ngō gá̤ cuh iā n̄g be̍h ca̤̍ siáⁿ.",
-              "han": "",
+              "rom": "Cio̤̍h-seô ngō-se̍h gá̤ heô ē náng câ̤u ngō gá̤, meh ing câ̤u ngō gá̤, cuh be̍h ca̤̍ seo̍h siáⁿ lō̤? Ing gô̤ng, Seh-seô siáⁿ do̤-ng gṳ̄-da̤u̍h si̍-se̍h ngō gá̤ cuh iā n̄g be̍h ca̤̍ siáⁿ.",
+              "han": "設使五十個好其儂少五個，乜因少五個，即滅只蜀城咯？”伊應講：“設使城當央我遇着有四十五個，即亦毋滅這城。”",
               "tokens": [
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "So̤̍h-seô"
+                  "han": "設使",
+                  "rom": "Cio̤̍h-seô",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ngō-se̍h"
+                  "han": "五十",
+                  "rom": "ngō-se̍h",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gá̤"
+                  "han": "個",
+                  "rom": "gá̤",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "heô"
+                  "han": "好",
+                  "rom": "heô",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ē"
+                  "han": "其",
+                  "rom": "ē",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "náng"
+                  "han": "儂",
+                  "rom": "náng",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "câ̤u"
+                  "han": "少",
+                  "rom": "câ̤u",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ngō"
+                  "han": "五",
+                  "rom": "ngō",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gá̤"
+                  "han": "個",
+                  "rom": "gá̤",
+                  "form": "single"
+                },
+                {
+                  "type": "punct",
+                  "han": "，",
+                  "rom": ""
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "meh"
+                  "han": "乜",
+                  "rom": "meh",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ing"
+                  "han": "因",
+                  "rom": "ing",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "câ̤u"
+                  "han": "少",
+                  "rom": "câ̤u",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ngō"
+                  "han": "五",
+                  "rom": "ngō",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gá̤"
+                  "han": "個",
+                  "rom": "gá̤",
+                  "form": "single"
+                },
+                {
+                  "type": "punct",
+                  "han": "，",
+                  "rom": ""
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "cuh"
+                  "han": "即",
+                  "rom": "cuh",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "be̍h"
+                  "han": "滅",
+                  "rom": "be̍h",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ca̤̍"
+                  "han": "只",
+                  "rom": "ca̤̍",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "seo̍h"
+                  "han": "蜀",
+                  "rom": "seo̍h",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "siáⁿ"
+                  "han": "城",
+                  "rom": "siáⁿ",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "lō̤"
+                  "han": "咯",
+                  "rom": "lō̤",
+                  "form": "single"
+                },
+                {
+                  "type": "punct",
+                  "han": "？",
+                  "rom": ""
+                },
+                {
+                  "type": "punct",
+                  "han": "”",
+                  "rom": ""
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "Ing"
+                  "han": "伊",
+                  "rom": "Ing",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gô̤ng"
+                  "han": "應",
+                  "rom": "gô̤ng",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "Seh-seô"
+                  "han": "講設",
+                  "rom": "Seh-seô",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "siáⁿ"
+                  "han": "使",
+                  "rom": "siáⁿ",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "do̤-ng"
+                  "han": "城當",
+                  "rom": "do̤-ng",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gṳ̄-da̤u̍h"
+                  "han": "央我",
+                  "rom": "gṳ̄-da̤u̍h",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "si̍-se̍h"
+                  "han": "遇着",
+                  "rom": "si̍-se̍h",
+                  "form": "phrase"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ngō"
+                  "han": "有",
+                  "rom": "ngō",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "gá̤"
+                  "han": "四",
+                  "rom": "gá̤",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "cuh"
+                  "han": "十",
+                  "rom": "cuh",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "iā"
+                  "han": "五",
+                  "rom": "iā",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "n̄g"
+                  "han": "個",
+                  "rom": "n̄g",
+                  "form": "single"
+                },
+                {
+                  "type": "punct",
+                  "han": "，",
+                  "rom": ""
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "be̍h"
+                  "han": "即",
+                  "rom": "be̍h",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "ca̤̍"
+                  "han": "亦",
+                  "rom": "ca̤̍",
+                  "form": "single"
                 },
                 {
                   "type": "word",
-                  "han": "",
-                  "rom": "siáⁿ"
+                  "han": "毋",
+                  "rom": "siáⁿ",
+                  "form": "single"
                 }
               ],
               "rom_draft": [
-                "含詞表外音節：So̤̍h"
+                "節號未辨識出，依長度線索切分，請核對切節位置",
+                "音節數與漢字版差 -3"
               ]
             },
             {
@@ -550501,7 +550562,7 @@
             {
               "type": "verse",
               "verse": 28,
-              "rom": "Io̤h-seh nn̄g gá̤ giô̤ⁿ, Mâ-ná- ga̍-hah-léng, beong ceo̍ nn̄g po̤ⁿ.",
+              "rom": "Io̤h-seh nn̄g gá̤ giô̤ⁿ, Mâ-ná-sa̤, Î-hah-léng, beong ceo̍ nn̄g po̤ⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -550527,12 +550588,12 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Mâ-ná-"
+                  "rom": "Mâ-ná-sa̤"
                 },
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "ga̍-hah-léng"
+                  "rom": "Î-hah-léng"
                 },
                 {
                   "type": "word",
@@ -550554,13 +550615,12 @@
                   "han": "",
                   "rom": "po̤ⁿ"
                 }
-              ],
-              "rom_draft": []
+              ]
             },
             {
               "type": "verse",
               "verse": 29,
-              "rom": "Mâ-ná-sa̤ ciô̤-sā̤ giô̤ⁿ ē go̤h-co̤̍h, Mâ-gi̍h dóiⁿ Mâ-gih co̤̍h; Mâ gih saⁿ Gi-le̍h; Gi-le̍h dóiⁿ Gi-le̍h co̤̍h.",
+              "rom": "Mâ-ná-sa̤ ciô̤-sā̤ giô̤ⁿ ē go̤h-co̤̍h, Mâ-gih dóiⁿ Mâ-gih co̤̍h; Mâ-gih saⁿ Gi-le̍h; Gi-le̍h dóiⁿ Gi-le̍h co̤̍h.",
               "han": "",
               "tokens": [
                 {
@@ -550591,7 +550651,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Mâ-gi̍h"
+                  "rom": "Mâ-gih"
                 },
                 {
                   "type": "word",
@@ -550611,12 +550671,7 @@
                 {
                   "type": "word",
                   "han": "",
-                  "rom": "Mâ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "gih"
+                  "rom": "Mâ-gih"
                 },
                 {
                   "type": "word",
@@ -550648,9 +550703,6 @@
                   "han": "",
                   "rom": "co̤̍h"
                 }
-              ],
-              "rom_draft": [
-                "節號未辨識出，依經文內容切分，請核對切節位置"
               ]
             },
             {
@@ -553806,8 +553858,8 @@
               "rom_draft": []
             }
           ],
-          "draft_verses": 65,
-          "draft_flagged": 16
+          "draft_verses": 63,
+          "draft_flagged": 15
         },
         {
           "chapter": 27,

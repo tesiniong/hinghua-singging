@@ -4,7 +4,7 @@
       "books": 39,
       "chapters": 929,
       "verses": 23117,
-      "draft_verses": 22509
+      "draft_verses": 22507
     },
     "nt": {
       "books": 27,
@@ -16,14 +16,14 @@
       "books": 66,
       "chapters": 1189,
       "verses": 31068,
-      "draft_verses": 29556
+      "draft_verses": 29554
     }
   },
   "han": {
     "ot": {
       "books": 3,
       "chapters": 37,
-      "verses": 1083
+      "verses": 1084
     },
     "nt": {
       "books": 12,
@@ -33,7 +33,7 @@
     "total": {
       "books": 15,
       "chapters": 57,
-      "verses": 1188
+      "verses": 1189
     }
   },
   "totals": {
