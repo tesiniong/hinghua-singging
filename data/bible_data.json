@@ -82147,7 +82147,9 @@
                   "rom": "Lī-beh-ga"
                 }
               ],
-              "rom_draft": []
+              "rom_draft": [
+                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
+              ]
             },
             {
               "type": "verse",
@@ -82245,7 +82247,7 @@
             }
           ],
           "draft_verses": 24,
-          "draft_flagged": 2
+          "draft_flagged": 3
         },
         {
           "chapter": 23,
@@ -143916,7 +143918,8 @@
               ],
               "rom_draft": [
                 "含詞表外音節：duā13",
-                "節號未辨識出，依長度線索切分，請核對切節位置"
+                "節號未辨識出，依長度線索切分，請核對切節位置",
+                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
               ]
             }
           ],
@@ -550498,7 +550501,7 @@
             {
               "type": "verse",
               "verse": 28,
-              "rom": "Io̤h-seh nn̄g gá̤ giô̤ⁿ, Mâ-ná- ga̍-hah-léng, beong ceo̍ nn̄g po̤ⁿ. Mâ-ná-sa̤ ciô̤-sā̤ giô̤ⁿ ē go̤h-co̤̍h, Mâ-gi̍h dóiⁿ Mâ-gih co̤̍h; Mâ gih saⁿ Gi-le̍h; Gi-le̍h dóiⁿ Gi-le̍h co̤̍h.",
+              "rom": "Io̤h-seh nn̄g gá̤ giô̤ⁿ, Mâ-ná- ga̍-hah-léng, beong ceo̍ nn̄g po̤ⁿ.",
               "han": "",
               "tokens": [
                 {
@@ -550550,7 +550553,16 @@
                   "type": "word",
                   "han": "",
                   "rom": "po̤ⁿ"
-                },
+                }
+              ],
+              "rom_draft": []
+            },
+            {
+              "type": "verse",
+              "verse": 29,
+              "rom": "Mâ-ná-sa̤ ciô̤-sā̤ giô̤ⁿ ē go̤h-co̤̍h, Mâ-gi̍h dóiⁿ Mâ-gih co̤̍h; Mâ gih saⁿ Gi-le̍h; Gi-le̍h dóiⁿ Gi-le̍h co̤̍h.",
+              "han": "",
+              "tokens": [
                 {
                   "type": "word",
                   "han": "",
@@ -550638,102 +550650,8 @@
                 }
               ],
               "rom_draft": [
-                "音節數與和合本推估差 +25"
+                "節號未辨識出，依經文內容切分，請核對切節位置"
               ]
-            },
-            {
-              "type": "verse",
-              "verse": 29,
-              "rom": "Mâ-ná-sa̤ ciô̤-sā̤ giô̤ⁿ ē go̤h-co̤̍h, Hiaⁿ-gu̍ dóiⁿ Mâ-gih co̤̍h; Mâ gih saⁿ Gi-le̍h; Gi-le̍h dóiⁿ Gi-le̍h co̤̍h.",
-              "han": "",
-              "tokens": [
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Mâ-ná-sa̤"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ciô̤-sā̤"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "giô̤ⁿ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "ē"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "go̤h-co̤̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Hiaⁿ-gu̍"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "dóiⁿ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Mâ-gih"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "co̤̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Mâ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "gih"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "saⁿ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Gi-le̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Gi-le̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "dóiⁿ"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "Gi-le̍h"
-                },
-                {
-                  "type": "word",
-                  "han": "",
-                  "rom": "co̤̍h"
-                }
-              ],
-              "rom_draft": []
             },
             {
               "type": "verse",
@@ -2892402,7 +2892320,8 @@
               ],
               "rom_draft": [
                 "下一節節號未辨識出，可能含下一節經文",
-                "節號讀作 3，依序推定為 4"
+                "節號讀作 3，依序推定為 4",
+                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
               ]
             },
             {
@@ -3160082,7 +3160001,8 @@
               ],
               "rom_draft": [
                 "下一節節號未辨識出，可能含下一節經文",
-                "節號讀作 26，依序推定為 47"
+                "節號讀作 26，依序推定為 47",
+                "重辨識沒有讀到本節，保留舊草稿，可能與鄰節重複"
               ]
             },
             {
