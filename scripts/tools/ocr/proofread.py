@@ -134,6 +134,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--book", help="只處理這卷（英文書名）")
     ap.add_argument("--no-images", action="store_true")
+    ap.add_argument("--img-cats", default="AB", help="哪些類附掃描裁圖（預設 AB；例如 D 只替標點空格差異附圖）")
     ap.add_argument("--rom", help="正本來源；預設用 git HEAD 的 data/rom.txt，避免比到 OCR 自己填進去的經文")
     args = ap.parse_args()
     pm, pages = load_page_map()
@@ -216,7 +217,7 @@ def main():
         diffs = "<br>".join(f"[{cat}] 「{html.escape(nfc(a))}」→「{html.escape(nfc(b))}」"
                             for (a, b, _, _, kind), cat in zip(r["items"], r["cats"]))
         img = ""
-        if not args.no_images and r["cat"] in ("A", "B") and r["refs"]:
+        if not args.no_images and r["cat"] in args.img_cats and r["refs"]:
             data = crop_lines(page_cache, r["refs"])
             if data:
                 img = f"<img src='data:image/png;base64,{data}'>"
