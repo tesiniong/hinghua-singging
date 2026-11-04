@@ -33,7 +33,7 @@
 
 之後再用 Opus 子代理校正的標籤續訓（見「Opus 子代理校正迴圈」）。r2 是最後一個照規定過閘門的模型：
 測試頁貪婪 0.63%／整行 84.3%、beam 0.51%／86.8%；端到端創世記 1–20 逐節 0.96%／整節 82%，馬太 1.62%，馬可 1.21%，約翰 1.03%。
-使用者之後決定採用只因馬可一節被擋下的 r4 第 3 epoch，現役是 `hinghua_r4_best.mlmodel`（測試頁 0.56%／0.47%）。
+使用者之後決定採用只因馬可一節被擋下的 r4 第 3 epoch。現役是過閘門的 `hinghua_r5_best.mlmodel`（測試頁 0.42%／0.34%，標籤修正後的數字，見「Opus 子代理校正迴圈」的續訓結果）。
 下面各節的數字與指令仍以 `hinghua_pages3_best` 為準，換成現役模型即可。
 
 印刷清晰的章節逐節 CER 在 1% 上下，磨損頁（創世記 6–10、18）明顯較差。
@@ -245,7 +245,7 @@ kraken 預設逐格取最大機率（貪婪解碼），會吐出 `da̤̍u̍h`（
 cd ~/projects/hinghua-ocr-work
 K=~/miniconda3/envs/hinghua-ocr/bin; R=<repo>/scripts/tools/ocr
 python -c "..."                                  # 用 assemble.pages_for 查該章節所在頁碼，或直接看 page-ocr-results.json
-$K/python $R/recognize.py -m models/hinghua_r4_best.mlmodel --pages 0049-0071
+$K/python $R/recognize.py -m models/hinghua_r5_best.mlmodel --pages 0049-0071
 # 頁數多時分批並行（例如每 12 頁一個程序），一頁約 10 秒
 python $R/assemble.py --book Genesis --chapters 34-50            # 先只看報告
 python $R/assemble.py --book Genesis --chapters 34-50 --write    # 確認後填入空節
@@ -365,7 +365,8 @@ python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized
 - `exclude_ids.txt`：不進訓練的行（一框兩行、重複框、符號落在框外、子代理不確定、靠節號序列硬猜的數字、原書印錯）。
   `train_round.py` 另外用理由欄的關鍵字（uncertain、crop、forced by sequence…）排除。
 - `train_round.py N 現役模型`：`build_dataset.py --page-crops --from-recognized --extra-labels labels/claude_labels.json`，
-  只收合法音節的行，再 `ketos train -i 現役模型 … -r 0.0003 --augment --lag 5 --min-epochs 3`（其餘同第三階段）。
+  只收合法音節的行，再 `ketos train -i 現役模型 … -r 0.0003 --augment --lag 5 --min-epochs 3`（其餘同第三階段）；
+  r4 起加 `--lr 0.0001`（0.0003 在第 2 個 epoch 後 val 下滑）。
 - `gate.py 新模型 rN --procs 4`：閘門，在影子目錄重辨識評估頁，不動正式 `recognized/`。測試集 beam 與貪婪 CER
   都不得比現役差（至少一項嚴格變好），端到端創世記 1–20、馬太、馬可、約翰逐節 CER 都不得變差。
 - `rerec.py 模型 頁單 行程數 rN`：採用後重辨識；`source=="claude"` 的頁永遠不覆寫。CUDA 初始化失敗（見下）會自動重試。
@@ -382,13 +383,20 @@ python $R/apply_claude.py --pages 1194 1197            # 修正寫回 recognized
 |---|---|---|---|---|---|---|---|
 | pages3 | — | 1.05%／0.83% | 1.10% | 1.77% | 1.32% | 1.05% | 起點 |
 | r1 | 48 | 0.82%／0.66% | 1.03% | 1.72% | 1.30% | 0.91% | 採用 |
-| r2 | 102 | 0.63%／0.51% | 0.96% | 1.62% | 1.21% | 1.03% | 採用（現役） |
+| r2 | 102 | 0.63%／0.51% | 0.96% | 1.62% | 1.21% | 1.03% | 採用 |
 | r3 | 156 | 0.63%／0.51% | 0.97% | 1.62% | 1.13% | 0.90% | 否決：測試集持平 |
-| r4 第 3 epoch | 209 | 0.56%／0.47% | 0.94% | 1.58% | 1.28% | 0.78% | 閘門否決（馬可），使用者決定採用（現役） |
+| r4 第 3 epoch | 209 | 0.56%／0.47% | 0.94% | 1.58% | 1.28% | 0.78% | 閘門否決（馬可），使用者決定採用 |
+| r4（重新量） | 209 | 0.45%／0.38% | 0.75% | 1.31% | 0.73% | 0.77% | 測試標籤修正、新行框後的基準 |
+| r5 第 2 epoch | 309 | 0.42%／0.34% | 0.34% | 1.26% | 0.68% | 0.72% | 採用（現役） |
 
 端到端是逐節 CER，各輪在當時的 recognized 上比較。r3 用 lr 0.0003，第 2 個 epoch 後 val 就一路下滑；r4 改 lr 0.0001。
 r4 的馬可差距全在 16:1 一節（兩個模型都讀成一串雜字，編輯數 10 → 13），其餘全面變好，存成
 `models/hinghua_r4e3_candidate.mlmodel`，使用者看過後決定採用（`hinghua_r4_best.mlmodel`）。
+「r4（重新量）」一列是 2026-11 修正三頁測試標籤（0017 缺兩行、0019 節號錯位、0022 缺字）並換上新行框
+（`fill_line_gaps` 切分、跨行框）後，用 r4 重跑的基準，r5 跟它比。r5 用修正後的正本標籤、新行框、
+309 頁子代理標籤，lr 0.0001，第 2 個 epoch 最好（val 99.87%）。創世記從 0.75% 降到 0.34%，
+幾乎全來自 2:20 一節：r4 沒讀到節號，整節併進 2:19，r5 讀到了。扣掉 2:19–20 兩節，兩者是 0.34% 對 0.33%。
+端到端評估頁都在訓練集裡，所以這幾欄看的是有沒有退步，不能當成未見頁面的準確率；未見頁面只看測試集。
 
 節號印錯或磨損、會干擾切節的行，只在 `recognized/<page>.json` 把 `text` 改成序列上的節號，
 印法留在 `printed_text`（`errata_by` 註明），不進訓練。看起來像錯字的字母（像 b 的 h、像 u 的 n）是字形受損，
