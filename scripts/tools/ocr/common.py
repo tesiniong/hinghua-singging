@@ -382,11 +382,26 @@ def long_vertical_ink(arr, x0, x1, bridge=8, dilate=2, min_run=150):
     return out
 
 
+def thin_rule_profile(arr, lo, hi, gap0=4, gap1=12, smooth=9):
+    """淡虛線欄線的特徵：每個直欄數「左右各 gap0–gap1 px 都是白的黑點」，再平滑。
+    虛線整頁都在同一個 x，文字的細筆畫散在各處（見 docs/ocr.md「欄線偵測」）。"""
+    h = arr.shape[0]
+    a = arr[int(h * 0.1):int(h * 0.9), lo - gap1:hi + gap1]
+    left = np.zeros_like(a); right = np.zeros_like(a)
+    for d in range(gap0, gap1 + 1):
+        left[:, d:] |= a[:, :-d]
+        right[:, :-d] |= a[:, d:]
+    cnt = (a & ~left & ~right).sum(axis=0)[gap1:gap1 + (hi - lo)].astype(np.float64)
+    return np.convolve(cnt, np.ones(smooth), mode="same")
+
+
 def column_rule(im, text_run=25, max_rule=20):
     """找出雙欄之間欄線的 x。
 
     先用二維特徵：頁面中段各直欄的「長垂直黑段」墨量（long_vertical_ink），實線欄線再斜、再斷續
-    都是整頁最長的垂直結構，取最大值附近直欄的中心。只有淡虛線欄線的頁面沒有長段，退回一維輪廓：
+    都是整頁最長的垂直結構，取最大值附近直欄的中心。只有淡虛線欄線的頁面沒有長段，改看細黑點
+    （thin_rule_profile）：最高峰 ≥ 800、是次高峰兩倍以上、且與一維輪廓的結果差 8 px 以上才採用
+    （0684、0698、0699、0716 等 10 頁；差 8 px 以內的沿用一維結果，免得行框無謂變動）。一維輪廓：
     1. 對各直欄的黑點數做移動平均（41 px），最小值是欄溝中心。
     2. 用 15 px 平滑的輪廓找兩側的「密集文字塊」（連續 text_run 直欄以上都達文字水準一半），
        取其內緣 e0、e1。
@@ -403,6 +418,18 @@ def column_rule(im, text_run=25, max_rule=20):
         near = np.arange(max(0, x - 12), min(len(lv), x + 13))
         near = near[lv[near] >= 0.3 * lv[x]]
         return lo + int(round(near.mean()))
+    old = _profile_rule(arr, lo, hi, text_run, max_rule)
+    thin = thin_rule_profile(arr, lo, hi)
+    x = int(np.argmax(thin))
+    second = thin[np.abs(np.arange(len(thin)) - x) > 40].max()
+    if thin[x] >= 800 and thin[x] >= 2 * second and abs(lo + x - old) > 8:
+        return lo + x
+    return old
+
+
+def _profile_rule(arr, lo, hi, text_run, max_rule):
+    """column_rule 的一維輪廓退回法（說明見 column_rule）。"""
+    h, w = arr.shape
     ink = arr[int(h * 0.1):int(h * 0.9)].sum(axis=0).astype(np.float64)
     s41 = np.convolve(ink, np.ones(41) / 41, mode="same")
     gutter = lo + int(np.argmin(s41[lo:hi]))
