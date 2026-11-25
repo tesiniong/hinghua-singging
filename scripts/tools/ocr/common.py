@@ -424,7 +424,36 @@ def column_rule(im, text_run=25, max_rule=20):
     second = thin[np.abs(np.arange(len(thin)) - x) > 40].max()
     if thin[x] >= 800 and thin[x] >= 2 * second and abs(lo + x - old) > 8:
         return lo + x
-    return old
+    return _snap_to_gutter(arr, old)
+
+
+def _snap_to_gutter(arr, x, span=120, min_white=30):
+    """一維輪廓的結果若只有一側是白隙（落在文字塊邊緣，另一側才是欄溝），改取附近最寬白帶的中心。
+
+    沒有可見欄線的頁（0016、0021、0023 等 6 頁）一維輪廓會停在左欄文字右緣，左欄行尾被裁；
+    真的欄線兩側都有白隙，不動。白帶：15 px 平滑的直欄墨量 < 文字水準 15%、寬 ≥ min_white。"""
+    h, w = arr.shape
+    prof = arr[int(h * 0.1):int(h * 0.9)].sum(axis=0).astype(np.float64)
+    level = np.percentile(prof[int(w * 0.3):int(w * 0.7)], 70)
+    w5 = np.convolve(prof, np.ones(5) / 5, mode="same") < 0.1 * level
+    lw, rw = w5[x - 25:x - 8].mean(), w5[x + 8:x + 25].mean()
+    if not ((lw < 0.2 and rw >= 0.6) or (rw < 0.2 and lw >= 0.6)):
+        return x
+    white = np.convolve(prof, np.ones(15) / 15, mode="same") < 0.15 * level
+    best, i = None, x - span
+    while i < x + span:
+        if white[i]:
+            j = i
+            while j < x + span and white[j]:
+                j += 1
+            if j - i >= min_white and (best is None or j - i > best[1] - best[0]):
+                best = (i, j)
+            i = j
+        else:
+            i += 1
+    if best is None or abs((best[0] + best[1]) // 2 - x) < 8:
+        return x
+    return (best[0] + best[1]) // 2
 
 
 def _profile_rule(arr, lo, hi, text_run, max_rule):
