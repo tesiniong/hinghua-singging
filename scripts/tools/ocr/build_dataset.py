@@ -78,17 +78,19 @@ def main():
     print("train", write_split(prefix + "train", train), "val", write_split(prefix + "val", val),
           "test", write_split(prefix + "test", test))
     # 上標節號的數字樣本少，另出一份把含數字的行重複三次的清單，供第二階段微調；
-    # 大寫字母加調符（Î、A̍）的樣本也少，模型常整個漏掉，再出一份數字與大寫加調符都重複三次的清單
+    # 大寫母音（有無調符）的樣本也少，再出一份數字與大寫母音都重複三次的清單
     import re
     lines = [ln.strip() for ln in open(WORK / "dataset" / f"{prefix}train.txt", encoding="utf-8") if ln.strip()]
     gts = {ln: Path(ln).with_suffix(".gt.txt").read_text(encoding="utf-8") for ln in lines}
     digits = [ln for ln in lines if any(ch.isdigit() for ch in gts[ln])]
-    caps = [ln for ln in lines if re.search(r"[A-Z][\u0300-\u036f]", gts[ln])]
+    # 大寫母音（不論有沒有印調符）都加強：原書大寫常漏印調符，只加強帶調符的會讓模型學成「大寫一律補調符」（2026-11 使用者決定）
+    import unicodedata
+    caps = [ln for ln in lines if re.search(r"[AEIOU]", unicodedata.normalize("NFD", gts[ln]))]
     (WORK / "dataset" / f"{prefix}train_digits.txt").write_text("\n".join(lines + digits + digits) + "\n", encoding="utf-8")
     print("train_digits", len(lines) + 2 * len(digits), f"({len(digits)} lines with digits, x3)")
     boost = lines + digits + digits + caps + caps
     (WORK / "dataset" / f"{prefix}train_boost.txt").write_text("\n".join(boost) + "\n", encoding="utf-8")
-    print("train_boost", len(boost), f"({len(digits)} with digits x3, {len(caps)} with capital+tone mark x3)")
+    print("train_boost", len(boost), f"({len(digits)} with digits x3, {len(caps)} with a capital vowel x3)")
 
 
 if __name__ == "__main__":
