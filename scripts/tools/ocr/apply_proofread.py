@@ -37,7 +37,8 @@ def parse_report(path):
     rows = {}
     for cat, han, c, v, gt_marked, _ocr, diffs in ROW_RE.findall(open(path, encoding="utf-8").read()):
         items = [(html.unescape(a), html.unescape(b)) for _, a, b in re.findall(r"\[([ABCDS])\] 「(.*?)」→「(.*?)」", diffs)]
-        marks = [html.unescape(m) for m in re.findall(r"<mark>(.*?)</mark>", gt_marked, flags=re.S)]
+        # proofread.py 把標記裡的空格印成 ␣（看得見只差空格的地方），換回空格才對得上 rom.txt
+        marks = [html.unescape(m).replace("␣", " ") for m in re.findall(r"<mark>(.*?)</mark>", gt_marked, flags=re.S)]
         segs = [html.unescape(x) for x in re.split(r"<mark>.*?</mark>", gt_marked, flags=re.S)]
         if len(marks) != len(items):
             print(f"!! {han} {c}:{v}: 標記數 {len(marks)} 與差異數 {len(items)} 不符，略過", file=sys.stderr)
