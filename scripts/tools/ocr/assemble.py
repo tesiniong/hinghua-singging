@@ -403,6 +403,8 @@ class Assembler:
         s = " ".join(parts)
         s = re.sub(r"\s+([,.;:!?)])", r"\1", s)
         s = re.sub(r"\(\s+", "(", s)
+        s = re.sub(r"(?<=\S)-\s+(?=\S)", "-", s)  # 連字號後面不會有空格（行尾斷詞接回下一行）
+        s = re.sub(r"^[,.;:]\s*", "", s)  # 節首不會是標點（上一節的標點被切進來）
         return nfc(re.sub(r"\s+", " ", s)).strip()
 
 
