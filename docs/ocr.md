@@ -347,7 +347,8 @@ D（標點空格），輸出附掃描裁圖的 `recognized/proofread.html`。校
    後面的音節是小寫。以前標籤寫一般大小寫（Io̤h），等於要模型把大寫字形讀成小寫，r5 在章首行約三分之一讀錯（Le̍h 讀成 Iu、Nn̄g 讀成 Ng）。
    **標籤照印寫全大寫**：Opus 頁的章首行（`orch/golden/chapter_first.py`：章標題後、行圖左側有放大字母，593 章找到 570）改了 417 行；
    人工正本的標籤由 `make_labels.py` 把第 1 節第一個音節轉大寫（詩篇除外，詩篇的第 1 節是題目）。
-   填草稿時 `assemble.normalize_capitals` 先用 `common.smallcap_normal` 把全大寫音節轉回首字母大寫，`proofread.py` 比對前也轉。
+   填草稿時 `assemble.py` 對每章第 1 節（詩篇另含第 2 節）用 `common.smallcap_normal_first` 把第一個音節轉回首字母大寫，`proofread.py` 比對前也轉。
+   只轉第一個音節：經文中也有整句全大寫的刻字（出埃及記 28:36、39:30 的 SIÁⁿ-SI̍NG HŌ̤NG-SEŌ Á̤-HÓ̤-HUA），照印。
 
 已套用的頁與行見 `orch/fb_20261104/apply_rules.py`。
 

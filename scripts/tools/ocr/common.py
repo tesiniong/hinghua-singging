@@ -125,9 +125,22 @@ def smallcap_first(text):
     return nfc("".join(s for _, s in runs))
 
 
+def smallcap_normal_first(text):
+    """只把第一個音節（章首放大字母＋小型大寫）從全大寫改回首字母大寫。經文中也有整句全大寫的刻字
+    （出埃及記 28:36、39:30 的 SIÁⁿ-SI̍NG HŌ̤NG-SEŌ Á̤-HÓ̤-HUA），那些照印，所以呼叫端只對每章第 1 節用。"""
+    runs = _letter_runs(text)
+    for k, (syl, s) in enumerate(runs):
+        if syl:
+            letters = [c for c in s if c.isalpha() and c != "ⁿ"]
+            if len(letters) >= 2 and all(c.isupper() for c in letters):
+                runs[k] = (syl, s[0] + s[1:].lower())
+            break
+    return nfc("".join(s for _, s in runs))
+
+
 def smallcap_normal(text):
     """smallcap_first 的反向（填草稿、比對正本時用）：兩個字母以上、全部大寫的音節改成只有首字母大寫（IO̤H → Io̤h）。
-    ⁿ 不算（沒有大寫）。頁眉也是全大寫，呼叫端要先把頁眉排除。"""
+    ⁿ 不算（沒有大寫）。頁眉與經文中的全大寫刻字也會被改，填草稿與比對正本要用 smallcap_normal_first。"""
     out = []
     for syl, s in _letter_runs(text):
         letters = [c for c in s if c.isalpha() and c != "ⁿ"]

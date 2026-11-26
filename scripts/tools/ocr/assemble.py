@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (BOOKS, DATA, DRAFT_FILE, WORK, base, capital_tone_normal, clusters, smallcap_normal, load_draft, load_errata, load_page_map,  # noqa: E402
+from common import (BOOKS, DATA, DRAFT_FILE, WORK, base, capital_tone_normal, clusters, smallcap_normal_first, load_draft, load_errata, load_page_map,  # noqa: E402
                     load_rom_verses, nfc, nfd, prev_verse, save_draft, verses_on_page)
 
 NOISE_RE = re.compile(r"^[\d\s:.;,'\"()\-]*$")  # 只有數字與標點：頁眉章節號、頁碼
@@ -452,11 +452,9 @@ def normalize_capitals(text, lex, errata=()):
     """把 OCR 讀到的印刷寫法改成規範寫法，回傳 (文字, [改動說明])。
 
     1. 勘誤表裡 `*` 的條目：原書印法 → 規範寫法。
-    0. 章首放大字母後的小型大寫（IO̤H-seh）改成只有首字母大寫（Io̤h-seh），不加旗標。
     2. 調符印在大寫母音後面字母上的（Ai̍、Aū；O̤ńg、In̍g 印在 n 上）：不合法、移回大寫字母後合法，就移回（A̍i、Āu、Ó̤ng、I̍ng）。
     3. 含大寫字母的詞：正本從未這樣寫、且正本裡剛好有一種寫法只差在大寫音節多了調符時，換成那個寫法。
     """
-    text = smallcap_normal(text)
     from decode import valid_syllables
     global _VALID
     if _VALID is None:
@@ -635,6 +633,9 @@ def main():
     cands, report = {}, []
     for key in targets:
         text = asm.verse_text(key)
+        if key[1] == 1 or (eng == "Psalms" and key[1] == 2):  # 章首放大字母後的小型大寫照印（IO̤H-seh），改成只有首字母大寫
+            # （經文中的全大寫刻字不動；詩篇的第 1 節常是題目，放大字母在第 2 節）
+            text = smallcap_normal_first(text)
         text, normalized = normalize_capitals(text, cap_lex, errata)
         if normalized:
             asm.flags[key].add("依正本詞表改成規範寫法：" + "、".join(normalized))
