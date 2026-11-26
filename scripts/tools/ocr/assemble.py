@@ -117,10 +117,12 @@ def observe_page(rec):
 
     for line_no, ln in enumerate(rec["lines"]):
         t = ln["text"].strip()
+        # 章標題後的第一行，第一個音節照印是小型大寫（SIŌ̤NG-Da̤̍-Ceô…），大寫比例會被誤判成頁眉
+        chk = smallcap_normal_first(t) if obs and obs[-1]["kind"] == "head" else t
         if (ln.get("header") or ln.get("footer")) and not split_heading(t) \
-                and (is_noise(t, True) or len(syllables(t)) <= 4):
+                and (is_noise(chk, True) or len(syllables(t)) <= 4):
             continue  # 頁眉、頁碼（位置像，內容也像）
-        if is_noise(t, ln["y"] < top or ln["y"] > bottom):
+        if is_noise(chk, ln["y"] < top or ln["y"] > bottom):
             continue
         heading = split_heading(t)
         if heading:
