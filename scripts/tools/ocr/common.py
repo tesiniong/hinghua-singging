@@ -64,26 +64,77 @@ def base(text):
 
 _CAP_MOVED = re.compile("([AEOU])(̤?)([aeiou])(̤?)([́̂̄̍])(.*)$", re.S)
 _CAP_NORMAL = re.compile("([AEOU])(̤?)([́̂̄̍])([aeiou])(.*)$", re.S)
+_CAP_ON_N = re.compile("([AEIOU])(̤?)n([́̂̄̍])(.*)$", re.S)  # O̤ńg、In̍g、An̍g、E̤ńg、Ṳn̂g
+_CAP_NORMAL_N = re.compile("([AEIOU])(̤?)([́̂̄̍])n(.*)$", re.S)
 
 
 def capital_tone_normal(syl):
-    """原書在大寫母音開頭的雙母音上，調符有時印在後面的小寫母音上（Ai̍、Aū、A̤ú；A̍i 約四分之一這樣印，
-    不是固定規則）。回傳把調符移回大寫字母的寫法（A̍i、Āu、Á̤u），不是這種形狀回傳 None。
-    呼叫端要自己確認原寫法不合法、移回後合法（Uá 本來就合法，不能改成 Úa）。"""
+    """原書在大寫母音後面的字母上印調符的兩種情形，回傳把調符移回大寫字母的寫法，不是這種形狀回傳 None：
+
+    1. 大寫母音開頭的雙母音，調符印在後面的小寫母音上（Ai̍、Aū、A̤ú；A̍i 約四分之一這樣印，不是固定規則）→ A̍i、Āu、Á̤u。
+    2. 大寫母音後接 n，調符印在 n 上（O̤ńg、In̍g、An̍g、E̤ńg、Ṳn̂g；同一頁也有印在母音上的）→ Ó̤ng、I̍ng。
+       章首放大字母後的小型大寫（O̤ŃG）也是這樣印，先用 smallcap_normal 轉成 O̤ńg 再移。
+    呼叫端要自己確認原寫法不合法、移回後合法（Uá 本來就合法，不能改成 Úa；n̄g 本來就合法）。"""
     m = _CAP_MOVED.match(nfd(syl))
-    if not m:
-        return None
-    cap, below, vowel, below2, tone, rest = m.groups()
-    return nfc(cap + below + tone + vowel + below2 + rest)
+    if m:
+        cap, below, vowel, below2, tone, rest = m.groups()
+        return nfc(cap + below + tone + vowel + below2 + rest)
+    m = _CAP_ON_N.match(nfd(syl))
+    if m:
+        cap, below, tone, rest = m.groups()
+        return nfc(cap + below + tone + "n" + rest)
+    return None
 
 
 def capital_tone_printed(syl):
-    """capital_tone_normal 的反向：A̍i → Ai̍。"""
+    """capital_tone_normal 的反向：A̍i → Ai̍、Ó̤ng → O̤ńg。"""
     m = _CAP_NORMAL.match(nfd(syl))
-    if not m:
-        return None
-    cap, below, tone, vowel, rest = m.groups()
-    return nfc(cap + below + vowel + tone + rest)
+    if m:
+        cap, below, tone, vowel, rest = m.groups()
+        return nfc(cap + below + vowel + tone + rest)
+    m = _CAP_NORMAL_N.match(nfd(syl))
+    if m:
+        cap, below, tone, rest = m.groups()
+        return nfc(cap + below + "n" + tone + rest)
+    return None
+
+
+def _letter_runs(text):
+    """NFD 文字切成 (是否為音節, 片段)：音節＝連續的字母與附加符號。"""
+    out, cur, is_syl = [], "", None
+    for ch in nfd(text):
+        s = ch.isalpha() or (unicodedata.combining(ch) and is_syl)
+        if is_syl is None or s != is_syl:
+            if cur:
+                out.append((is_syl, cur))
+            cur, is_syl = ch, s
+        else:
+            cur += ch
+    if cur:
+        out.append((is_syl, cur))
+    return out
+
+
+def smallcap_first(text):
+    """章首第一個音節原書印成放大字母＋小型大寫（IO̤H-seh、NN̄G gá̤、O̤ŃG）：訓練標籤照印，把它寫成全大寫。"""
+    runs = _letter_runs(text)
+    for k, (syl, s) in enumerate(runs):
+        if syl:
+            runs[k] = (syl, s.upper())
+            break
+    return nfc("".join(s for _, s in runs))
+
+
+def smallcap_normal(text):
+    """smallcap_first 的反向（填草稿、比對正本時用）：兩個字母以上、全部大寫的音節改成只有首字母大寫（IO̤H → Io̤h）。
+    ⁿ 不算（沒有大寫）。頁眉也是全大寫，呼叫端要先把頁眉排除。"""
+    out = []
+    for syl, s in _letter_runs(text):
+        letters = [c for c in s if c.isalpha() and c != "ⁿ"]
+        if syl and len(letters) >= 2 and all(c.isupper() for c in letters):
+            s = s[0] + s[1:].lower()
+        out.append(s)
+    return nfc("".join(out))
 
 
 def lev(a, b):

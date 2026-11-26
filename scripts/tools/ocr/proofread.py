@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from _paths import PUBLIC  # noqa: E402
 from assemble import Assembler, han_syllables, load_han_verses, observe_page, pages_for, syllables  # noqa: E402
-from common import (BOOKS, WORK, as_printed, clusters, load_errata, load_page_map, load_rom_verses,  # noqa: E402
+from common import (BOOKS, WORK, as_printed, clusters, smallcap_normal, load_errata, load_page_map, load_rom_verses,  # noqa: E402
                     nfc, nfd, page_lines)
 
 MARKS = {"̤": "下加兩點", "̍": "上直線", "̄": "長音符", "̂": "揚抑符", "́": "尖音符", "ⁿ": "鼻化"}
@@ -380,6 +380,7 @@ def main():
         index = line_index(plist, recs, asm.lines)
         for key in sorted(verses):
             ocr = asm.verse_text(key)
+            ocr = smallcap_normal(ocr) if ocr else ocr  # 章首小型大寫照印（IO̤H），正本寫 Io̤h
             gt = verses[key]
             printed = as_printed(eng, key, gt, errata)  # 勘誤表列出的地方：OCR 讀成印法或規範寫法都算對
             if printed != gt and ocr and len(diff_verse(ocr, printed)) < len(diff_verse(ocr, gt)):

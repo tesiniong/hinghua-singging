@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (GAP, LINE_IMAGES, SEG_JSON, WORK, as_printed, base, capital_tone_printed, clusters, lev,  # noqa: E402
-                    load_errata, load_page_map, load_rom_verses, nfc, nfd, page_text_for, semi_global, snap)
+                    load_errata, load_page_map, load_rom_verses, nfc, nfd, page_text_for, semi_global, smallcap_first, snap)
 
 MANUAL = SEG_JSON.parents[1] / "data" / "manual_labels.json"  # 前次專案的人工標註（buc_ocr/data/）
 MAX_NED = 0.3
@@ -210,6 +210,8 @@ def main():
     for eng, verses in filled.items():
         for key in verses:
             verses[key] = as_printed(eng, key, verses[key], errata)
+            if key[1] == 1 and eng != "Psalms":  # 章首第一個音節印成放大字母＋小型大寫，標籤照印寫全大寫（詩篇的第 1 節是題目）
+                verses[key] = smallcap_first(verses[key])
     targets = []
     for p in pages:
         eng, vs, text = page_text_for(pm, pages, p, filled)
