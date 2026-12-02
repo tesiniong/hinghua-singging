@@ -269,3 +269,19 @@ Append-only。新的紀錄加在最上面，**不要修改或刪除既有條目*
 - r7 從 r6 續訓（帶進上述標籤）。
 - golden 校對網頁（工作目錄 `orch/golden/`，本機伺服器）：0017–0022 先做，量 Opus 漏看率、模型真實準確率與使用者每頁用時。
   另算了全書每頁的印刷特徵（筆畫粗細、碎片數），r5 錯誤率與之相關；現有測試頁沒有墨重的頁。
+
+## 2026-12-02 DGX Spark 移交他人：資料全部搬回筆電、目錄整併、筆電 kraken 環境
+
+- 實驗室的 DGX Spark 改由別人使用，之後不保證上線。把 `~/siniong/`、DGX 上的 Claude 紀錄、`~/ocr_project` 打包取回
+  （DGX 端 tar＋zstd，筆電可續傳下載、逐包比對 sha256，再逐檔對 DGX 的檔案清單比大小）。
+- `ocr-pipeline` 的 41 個 commit 用 `git fetch dgx` 取回並 fast-forward（226aee2），仍未推 origin。
+- 目錄整併成兩個：網站 `D:\projects\hinghua-singging`（`main`），OCR `D:\projects\hinghua-ocr\`（`repo\` = 原
+  `hinghua-singging-ocr` worktree，`git worktree move`；`work\` = 原 `hinghua-ocr-work` 併入 DGX 版；`dgx\` = DGX 的 env 腳本、
+  pip freeze、同步工具、Claude 主對話紀錄）。筆電上被 DGX 版取代的 4,856 個檔全部比 DGX 版舊（mtime 逐一比對，沒有較新的），已刪。
+  DGX 上與筆電重複的 `buc_ocr`、`ntu_color`、`nt_pdf`、`ocr_project` 雜湊相同，沒有另存。
+- 筆電 kraken 環境：conda env `hinghua-ocr`（`scripts/tools/ocr/setup_env_windows.sh`、`requirements-kraken.txt`，版本同 DGX，
+  torch 改 cu126）。工作目錄資料檔裡的 DGX 絕對路徑用新的 `rebase_paths.py --to laptop` 改寫（2,238 檔）；`orch/` 的腳本改讀
+  `orch/paths.py`（環境變數，預設 DGX 佈局）。驗證：r5 測試集 greedy 0.27%／91.9%、beam 0.18%／95.0%，與 DGX 完全相同；
+  0017 頁重辨識一字不差；`ketos train` 可跑（約 2.0 it/s，DGX 2.7）。
+- `CLAUDE.md` 改用 DGX 上 11-26 的版本再覆寫四格；被覆寫掉的 r7「續訓中」已是過去式：r7 在 11-26 19:33 訓練完，
+  數字在 `work\orchfter_r7.log` 與 `work\ROUNDS.md` 最後一段，是否換現役未決定。

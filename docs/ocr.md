@@ -40,16 +40,17 @@
 
 ## 素材與目錄
 
-行圖、模型、辨識結果都在 repo 外，位置可用環境變數覆寫（見 `scripts/tools/ocr/common.py`）：
+行圖、模型、辨識結果都在 repo 外，位置用環境變數指定（見 `scripts/tools/ocr/common.py`；筆電的 conda env
+`hinghua-ocr` 啟用時自動設好，見「筆電環境」）：
 
-| 內容 | 預設位置 | 環境變數 |
-|---|---|---|
-| 行圖 `<page>/<page>_line_NNNN.png`（138,334 張，kraken 版面切割） | `~/projects/buc_ocr/output/line_images/` | `HINGHUA_OCR_LINES` |
-| 版面切割 JSON `<page>.json`（與行圖同序，含座標） | `~/projects/buc_ocr/output/json_results/` | `HINGHUA_OCR_SEG` |
-| 工作目錄：`labels/`、`dataset/`、`models/`、`recognized/` | `~/projects/hinghua-ocr-work/` | `HINGHUA_OCR_WORK` |
+| 內容 | 筆電 | DGX | 環境變數 |
+|---|---|---|---|
+| 行圖 `<page>/<page>_line_NNNN.png`（138,334 張，kraken 版面切割） | `D:\projects\buc_ocr\output\line_images\` | 沒有 | `HINGHUA_OCR_LINES` |
+| 版面切割 JSON `<page>.json`（與行圖同序，含座標） | `D:\projects\buc_ocr\output\json_results\` | `~/siniong/projects/buc_ocr/output/json_results/` | `HINGHUA_OCR_SEG` |
+| 工作目錄：`labels/`、`dataset/`、`models/`、`recognized/`、`orch/` | `D:\projects\hinghua-ocr\work\` | `~/siniong/projects/hinghua-ocr-work/` | `HINGHUA_OCR_WORK` |
+| repo（`ocr-pipeline` 分支的 worktree） | `D:\projects\hinghua-ocr\repo\` | `~/siniong/projects/hinghua-singging/` | `HINGHUA_OCR_REPO` |
 
-環境：PaddleOCR 在 conda `base`，kraken 6 在 conda `hinghua-ocr`。
-`recognize.py` 需用 `hinghua-ocr` 的 Python 執行，其餘腳本用 `base`。
+PaddleOCR 只有舊式 `make_labels.py`（不帶 `--from-recognized`）用得到，兩台機器都沒裝。
 
 ## 流程
 
@@ -242,10 +243,10 @@ kraken 預設逐格取最大機率（貪婪解碼），會吐出 `da̤̍u̍h`（
 ## 之後要跑新章節時
 
 ```bash
-cd ~/projects/hinghua-ocr-work
-K=~/miniconda3/envs/hinghua-ocr/bin; R=<repo>/scripts/tools/ocr
+conda activate hinghua-ocr                       # 筆電；DGX 是 source ~/siniong/projects/env.sh
+cd D:/projects/hinghua-ocr/work; R=../repo/scripts/tools/ocr
 python -c "..."                                  # 用 assemble.pages_for 查該章節所在頁碼，或直接看 page-ocr-results.json
-$K/python $R/recognize.py -m models/hinghua_r5_best.mlmodel --pages 0049-0071
+python $R/recognize.py -m models/hinghua_r5_best.mlmodel --pages 0049-0071
 # 頁數多時分批並行（例如每 12 頁一個程序），一頁約 10 秒
 python $R/assemble.py --book Genesis --chapters 34-50            # 先只看報告
 python $R/assemble.py --book Genesis --chapters 34-50 --write    # 確認後填入空節
@@ -500,9 +501,31 @@ python3 orch/golden/server.py --port 8765          # 印出網址與 token；結
 259 頁 Claude 校正頁上的 699 個移動行沒重看（Claude 當時常從下一條的框頂看到掉下去的點），之後可以用新切條請子代理複查。
 下一輪續訓時，`make_labels.py`／`build_dataset.py` 會自動用新框裁圖，因裁圖邊緣而排除訓練的行也可以重新納入。
 
+## 筆電環境
+
+DGX 已移交他人、不保證上線（2026-12-02），平常在筆電（Windows、RTX 4060 8 GB）跑；DGX 上線時才用它。
+
+- 目錄：`D:\projects\hinghua-ocr\` 底下 `repo\`（本 worktree）、`work\`（工作目錄）、`dgx\`（DGX 的 env 腳本、
+  pip freeze、同步工具、DGX 上的 Claude 對話紀錄，見其 `README.md`）。網站用的 `main` 是 `D:\projects\hinghua-singging`。
+- 建環境：Git Bash 跑 `bash scripts/tools/ocr/setup_env_windows.sh <log>`（可重跑）。conda env `hinghua-ocr`：
+  python 3.12、torch 2.9.0+cu126、其餘版本照 `scripts/tools/ocr/requirements-kraken.txt`（與 DGX 相同）；
+  coremltools 跟 DGX 一樣用 Linux wheel 的純 Python 部分。env 設好 `HINGHUA_OCR_*` 與 `PYTHONUTF8=1`
+  （腳本有些 `open()` 沒指定編碼，Windows 預設 cp950 會讀壞平話字）。`ketos.exe` 在 env 的 `Scripts\`。
+- 用法：`conda activate hinghua-ocr`，`cd D:\projects\hinghua-ocr\work`，`python ..\repo\scripts\tools\ocr\decode.py …`。
+  `orch/` 的腳本從 `orch/paths.py` 取路徑（環境變數，預設是 DGX 佈局），兩台機器都能跑。
+- 工作目錄的資料檔（`dataset/*.txt`、標籤 JSON、strip manifest、辨識結果）寫著絕對路徑。換機器先跑
+  `python scripts/tools/ocr/rebase_paths.py --to laptop`（同步回 DGX 前 `--to dgx`）；約 10 分鐘，只動 .json .jsonl .txt .tsv。
+- DGX 的 `dataset/pages_*/` 是指向 `pagecrops/` 的 symlink，筆電上是實體副本；對照表在 `dgx\symlinks_dataset.tsv`。
+- 驗證（2026-12-02）：r5 測試集 516 行 greedy CER 0.27%／整行 91.9%、beam 0.18%／95.0%，與 DGX 完全相同（beam 22 ms/行，
+  DGX 8 ms）；0017 頁重辨識 89 行一字不差。`ketos train`（`train_round.py` 的參數，B16、`--augment`、4 workers）
+  約 2.0 it/s（DGX 2.7），r7 大小的訓練清單一個 epoch 估約 57 分鐘；GPU 用 5 GB、RAM 約 6 GB（8 個 worker 行程）。
+  `-f path` 要行圖旁有 `.gt.txt`：`dataset/pages_*` 有，`pagecrops/` 沒有（測試清單只給 decode.py 用）。
+- 記憶體只有 32 GB 且常被瀏覽器吃掉：長工作用獨立行程跑（PowerShell `Start-Process … -WindowStyle Hidden`），
+  輸出寫檔，腳本要能重跑接續；訓練吃緊時 `--workers 2`。
+
 ## DGX 環境
 
-2026-10-28 起 OCR 在 DGX Spark 上跑（筆電路徑 `~/projects/` 換成 `~/siniong/projects/`）：
+2026-10-28 起 OCR 在 DGX Spark 上跑（實驗室路徑 `~/projects/` 換成 `~/siniong/projects/`），2026-12-02 起 DGX 移交他人：
 
 - `source ~/siniong/projects/env.sh`：啟用 venv `hinghua-ocr-env`（python 3.12、torch 2.9.0+cu130、kraken 6.0.3、
   albumentations 2.0.8——`ketos --augment` 需要，`pip freeze` 存在 `~/siniong/projects/hinghua-ocr-env-freeze-20261028.txt`），
